@@ -605,7 +605,7 @@ export class TilingManager {
         const addFilter = (Clutter as any).event_add_filter;
         if (typeof addFilter !== 'function') {
             console.error(
-                'tilingshell: Clutter.event_add_filter unavailable; ' +
+                'simple-tilling-shell: Clutter.event_add_filter unavailable; ' +
                 'RIGHT_BUTTON activation key will not work on this version.',
             );
             return;
@@ -618,12 +618,12 @@ export class TilingManager {
             this._rmbFilterInstalled = this._rmbFilterId !== 0;
             if (!this._rmbFilterInstalled) {
                 console.error(
-                    'tilingshell: Clutter.event_add_filter returned 0; ' +
+                    'simple-tilling-shell: Clutter.event_add_filter returned 0; ' +
                     'RIGHT_BUTTON activation key will not work this drag.',
                 );
             }
         } catch (e) {
-            console.error('tilingshell: failed to install RMB filter: ' + e);
+            console.error('simple-tilling-shell: failed to install RMB filter: ' + e);
             this._rmbFilterInstalled = false;
             this._rmbFilterId = 0;
         }
@@ -641,7 +641,7 @@ export class TilingManager {
         try {
             removeFilter(this._rmbFilterId);
         } catch (e) {
-            console.error('tilingshell: failed to remove RMB filter: ' + e);
+            console.error('simple-tilling-shell: failed to remove RMB filter: ' + e);
         }
         this._rmbFilterInstalled = false;
         this._rmbFilterId = 0;

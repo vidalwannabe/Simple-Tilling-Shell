@@ -104,8 +104,8 @@ msgid "Appearance"
 msgstr "外觀"
 
 #: dist/prefs.js:65
-msgid "Configure the appearance of Tiling Shell"
-msgstr "設定 Tiling Shell 的外觀"
+msgid "Configure the appearance of Simple Tilling Shell"
+msgstr "設定 Simple Tilling Shell 的外觀"
 
 #: dist/prefs.js:70
 msgid "Show Indicator"
@@ -228,8 +228,8 @@ msgid "Behaviour"
 msgstr "行為"
 
 #: dist/prefs.js:190
-msgid "Configure the behaviour of Tiling Shell"
-msgstr "設定 Tiling Shell 的行為"
+msgid "Configure the behaviour of Simple Tilling Shell"
+msgstr "設定 Simple Tilling Shell 的行為"
 
 #: dist/prefs.js:195
 msgid "Enable Snap Assistant"
@@ -425,8 +425,8 @@ msgid "Layouts"
 msgstr "版面配置"
 
 #: dist/prefs.js:406
-msgid "Configure the layouts of Tiling Shell"
-msgstr "設定 Tiling Shell 的版面配置"
+msgid "Configure the layouts of Simple Tilling Shell"
+msgstr "設定 Simple Tilling Shell 的版面配置"
 
 #: dist/prefs.js:410 dist/prefs.js:411
 msgid "Edit layouts"
@@ -657,8 +657,8 @@ msgid "Import, export and reset"
 msgstr "匯入、匯出及重設"
 
 #: dist/prefs.js:808
-msgid "Import, export and reset the settings of Tiling Shell"
-msgstr "匯入、匯出及重設 Tiling Shell 的設定"
+msgid "Import, export and reset the settings of Simple Tilling Shell"
+msgstr "匯入、匯出及重設 Simple Tilling Shell 的設定"
 
 #: dist/prefs.js:813 dist/prefs.js:814
 msgid "Export settings"

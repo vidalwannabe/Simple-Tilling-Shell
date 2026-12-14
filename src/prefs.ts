@@ -1,5 +1,5 @@
 /*!
- * Tiling Shell: advanced and modern window management for GNOME
+ * Simple Tilling Shell: advanced and modern window management for GNOME
  *
  * Copyright (C) 2025 Domenico Ferraro
  *
@@ -31,7 +31,7 @@ import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensio
 import * as Config from 'resource:///org/gnome/Shell/Extensions/js/misc/config.js';
 
 const debug = logger('prefs');
-const RESOURCES_PREFIX = "/org/gnome/Shell/Extensions/tilingshell"; // must match the prefix in resources.gresources.xml
+const RESOURCES_PREFIX = "/org/gnome/Shell/Extensions/simple-tilling-shell"; // must match the prefix in resources.gresources.xml
 
 export default class TilingShellExtensionPreferences extends ExtensionPreferences {
     private GNOME_VERSION_MAJOR = Number(Config.PACKAGE_VERSION.split('.')[0]);
@@ -74,7 +74,7 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         // Appearence section
         const appearenceGroup = new Adw.PreferencesGroup({
             title: _('Appearance'),
-            description: _('Configure the appearance of Tiling Shell'),
+            description: _('Configure the appearance of Simple Tilling Shell'),
         });
         prefsPage.add(appearenceGroup);
 
@@ -208,7 +208,7 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         // Behaviour section
         const behaviourGroup = new Adw.PreferencesGroup({
             title: _('Behaviour'),
-            description: _('Configure the behaviour of Tiling Shell'),
+            description: _('Configure the behaviour of Simple Tilling Shell'),
         });
         prefsPage.add(behaviourGroup);
 
@@ -456,7 +456,7 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         // Layouts section
         const layoutsGroup = new Adw.PreferencesGroup({
             title: _('Layouts'),
-            description: _('Configure the layouts of Tiling Shell'),
+            description: _('Configure the layouts of Simple Tilling Shell'),
         });
         prefsPage.add(layoutsGroup);
 
@@ -519,7 +519,7 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
                         _source.destroy();
                     },
                 );
-                fc.set_current_name('tilingshell-layouts.json');
+                fc.set_current_name('simple-tilling-shell-layouts.json');
                 fc.show();
             },
         );
@@ -884,7 +884,7 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         const importExportGroup = new Adw.PreferencesGroup({
             title: _('Import, export and reset'),
             description: _(
-                'Import, export and reset the settings of Tiling Shell',
+                'Import, export and reset the settings of Simple Tilling Shell',
             ),
         });
         prefsPage.add(importExportGroup);
@@ -942,7 +942,7 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
                     },
                 );
 
-                fc.set_current_name('tilingshell-settings.txt');
+                fc.set_current_name('simple-tilling-shell-settings.txt');
                 fc.show();
             },
         );
@@ -1027,13 +1027,13 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         buttons.append(
             this._buildLinkButton(
                 _('Report a bug'),
-                'https://github.com/domferr/tilingshell/issues/new?template=bug_report.md',
+                'https://github.com/vidalwannabe/Simple-Tilling-Shell/issues/new?template=bug_report.md',
             ),
         );
         buttons.append(
             this._buildLinkButton(
                 _('Request a feature'),
-                'https://github.com/domferr/tilingshell/issues/new?template=feature_request.md',
+                'https://github.com/vidalwannabe/Simple-Tilling-Shell/issues/new?template=feature_request.md',
             ),
         );
         footerGroup.add(buttons);
@@ -1048,7 +1048,7 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         );
         footerGroup.add(
             new Gtk.Label({
-                label: `${_('Open a new issue on')} <a href="https://github.com/domferr/tilingshell">GitHub</a>!`,
+                label: `${_('Open a new issue on')} <a href="https://github.com/vidalwannabe/Simple-Tilling-Shell">GitHub</a>!`,
                 useMarkup: true,
                 margin_bottom: 32,
             }),
@@ -1057,7 +1057,7 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         if (this.metadata['version-name']) {
             footerGroup.add(
                 new Gtk.Label({
-                    label: `· Tiling Shell v${this.metadata['version-name']} ·`,
+                    label: `· Simple Tilling Shell v${this.metadata['version-name']} ·`,
                 }),
             );
         }
@@ -1268,8 +1268,8 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         try {
             Gio.DBus.session.call_sync(
                 'org.gnome.Shell',
-                '/org/gnome/Shell/Extensions/TilingShell',
-                'org.gnome.Shell.Extensions.TilingShell',
+                '/org/gnome/Shell/Extensions/SimpleTillingShell',
+                'org.gnome.Shell.Extensions.SimpleTillingShell',
                 'openLayoutEditor',
                 null,
                 null,

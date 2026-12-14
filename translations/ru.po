@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Tiling Shell\n"
+"Project-Id-Version: Simple Tilling Shell\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-19 20:46+0200\n"
 "PO-Revision-Date: 2025-03-30 00:08+0700\n"
@@ -104,8 +104,8 @@ msgid "Appearance"
 msgstr "Внешний вид"
 
 #: dist/prefs.js:65
-msgid "Configure the appearance of Tiling Shell"
-msgstr "Настройка внешнего вида Tiling Shell"
+msgid "Configure the appearance of Simple Tilling Shell"
+msgstr "Настройка внешнего вида Simple Tilling Shell"
 
 #: dist/prefs.js:70
 msgid "Show Indicator"
@@ -230,8 +230,8 @@ msgid "Behaviour"
 msgstr "Поведение"
 
 #: dist/prefs.js:190
-msgid "Configure the behaviour of Tiling Shell"
-msgstr "Настройка поведения Tiling Shell"
+msgid "Configure the behaviour of Simple Tilling Shell"
+msgstr "Настройка поведения Simple Tilling Shell"
 
 #: dist/prefs.js:195
 msgid "Enable Snap Assistant"
@@ -437,8 +437,8 @@ msgid "Layouts"
 msgstr "Макеты"
 
 #: dist/prefs.js:406
-msgid "Configure the layouts of Tiling Shell"
-msgstr "Настройка макетов Tiling Shell"
+msgid "Configure the layouts of Simple Tilling Shell"
+msgstr "Настройка макетов Simple Tilling Shell"
 
 #: dist/prefs.js:410 dist/prefs.js:411
 msgid "Edit layouts"
@@ -671,8 +671,8 @@ msgid "Import, export and reset"
 msgstr "Импорт, экспорт и сброс"
 
 #: dist/prefs.js:808
-msgid "Import, export and reset the settings of Tiling Shell"
-msgstr "Импорт, экспорт и сброс настроек Tiling Shell"
+msgid "Import, export and reset the settings of Simple Tilling Shell"
+msgstr "Импорт, экспорт и сброс настроек Simple Tilling Shell"
 
 #: dist/prefs.js:813 dist/prefs.js:814
 msgid "Export settings"

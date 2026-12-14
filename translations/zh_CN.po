@@ -5,7 +5,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Tiling Shell\n"
+"Project-Id-Version: Simple Tilling Shell\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-19 20:46+0200\n"
 "PO-Revision-Date: 2025-10-19 17:46+0800\n"
@@ -103,8 +103,8 @@ msgid "Appearance"
 msgstr "外观"
 
 #: dist/prefs.js:65
-msgid "Configure the appearance of Tiling Shell"
-msgstr "配置 Tiling Shell 的外观"
+msgid "Configure the appearance of Simple Tilling Shell"
+msgstr "配置 Simple Tilling Shell 的外观"
 
 #: dist/prefs.js:70
 msgid "Show Indicator"
@@ -227,8 +227,8 @@ msgid "Behaviour"
 msgstr "行为"
 
 #: dist/prefs.js:190
-msgid "Configure the behaviour of Tiling Shell"
-msgstr "自定义 Tiling Shell 的行为"
+msgid "Configure the behaviour of Simple Tilling Shell"
+msgstr "自定义 Simple Tilling Shell 的行为"
 
 #: dist/prefs.js:195
 msgid "Enable Snap Assistant"
@@ -426,8 +426,8 @@ msgid "Layouts"
 msgstr "布局"
 
 #: dist/prefs.js:406
-msgid "Configure the layouts of Tiling Shell"
-msgstr "配置 Tiling Shell 的布局"
+msgid "Configure the layouts of Simple Tilling Shell"
+msgstr "配置 Simple Tilling Shell 的布局"
 
 #: dist/prefs.js:410 dist/prefs.js:411
 msgid "Edit layouts"
@@ -660,8 +660,8 @@ msgid "Import, export and reset"
 msgstr "导入/导出/恢复默认设置"
 
 #: dist/prefs.js:808
-msgid "Import, export and reset the settings of Tiling Shell"
-msgstr "导入、导出、或恢复 Tiling Shell 的默认设置"
+msgid "Import, export and reset the settings of Simple Tilling Shell"
+msgstr "导入、导出、或恢复 Simple Tilling Shell 的默认设置"
 
 #: dist/prefs.js:813 dist/prefs.js:814
 msgid "Export settings"

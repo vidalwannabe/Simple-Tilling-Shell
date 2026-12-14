@@ -1,6 +1,6 @@
-# Turkish translations for Tiling Shell.
+# Turkish translations for Simple Tilling Shell.
 # Copyright (C) 2025 THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the Tiling Shell package.
+# This file is distributed under the same license as the Simple Tilling Shell package.
 # Osman KARAGÖZ <osmank3@gmail.com>, 2025.
 #
 #, fuzzy
@@ -104,8 +104,8 @@ msgid "Appearance"
 msgstr "Görünüm"
 
 #: dist/prefs.js:65
-msgid "Configure the appearance of Tiling Shell"
-msgstr "Tiling Shell'in görünümünü yapılandır"
+msgid "Configure the appearance of Simple Tilling Shell"
+msgstr "Simple Tilling Shell'in görünümünü yapılandır"
 
 #: dist/prefs.js:70
 msgid "Show Indicator"
@@ -229,8 +229,8 @@ msgid "Behaviour"
 msgstr "Davranış"
 
 #: dist/prefs.js:190
-msgid "Configure the behaviour of Tiling Shell"
-msgstr "Tiling Shell'in davranışını yapılandır"
+msgid "Configure the behaviour of Simple Tilling Shell"
+msgstr "Simple Tilling Shell'in davranışını yapılandır"
 
 #: dist/prefs.js:195
 msgid "Enable Snap Assistant"
@@ -439,8 +439,8 @@ msgid "Layouts"
 msgstr "Yerleşimler"
 
 #: dist/prefs.js:406
-msgid "Configure the layouts of Tiling Shell"
-msgstr "Tiling Shell'in yerleşimlerini yapılandır"
+msgid "Configure the layouts of Simple Tilling Shell"
+msgstr "Simple Tilling Shell'in yerleşimlerini yapılandır"
 
 #: dist/prefs.js:410 dist/prefs.js:411
 msgid "Edit layouts"
@@ -671,8 +671,8 @@ msgid "Import, export and reset"
 msgstr "İçe aktar, dışa aktar ve sıfırla"
 
 #: dist/prefs.js:808
-msgid "Import, export and reset the settings of Tiling Shell"
-msgstr "Tiling Shell ayarlarını içe aktar, dışa aktar ve sıfırla"
+msgid "Import, export and reset the settings of Simple Tilling Shell"
+msgstr "Simple Tilling Shell ayarlarını içe aktar, dışa aktar ve sıfırla"
 
 #: dist/prefs.js:813 dist/prefs.js:814
 msgid "Export settings"

@@ -1,6 +1,6 @@
 
 /*!
- * Tiling Shell: advanced and modern window management for GNOME
+ * Simple Tilling Shell: advanced and modern window management for GNOME
  *
  * Copyright (C) 2025 Domenico Ferraro
  *
@@ -361,7 +361,7 @@ export default class TilingShellExtension extends Extension {
             );
         }
 
-        // when Tiling Shell's edge-tiling is enabled/disable
+        // when Simple Tilling Shell's edge-tiling is enabled/disable
         // then enable/disable native edge-tiling
         this._signals.connect(
             Settings,

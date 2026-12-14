@@ -1,10 +1,10 @@
-# Arabic translations for Tiling Shell package.
+# Arabic translations for Simple Tilling Shell package.
 # Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the Tiling Shell package.
+# This file is distributed under the same license as the Simple Tilling Shell package.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Tiling Shell\n"
+"Project-Id-Version: Simple Tilling Shell\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-25 18:09+0100\n"
 "PO-Revision-Date: 2026-10-14 12:00+0000\n"
@@ -100,8 +100,8 @@ msgid "Appearance"
 msgstr "المظهر"
 
 #: dist/prefs.js:65
-msgid "Configure the appearance of Tiling Shell"
-msgstr "اضبط مظهر Tiling Shell"
+msgid "Configure the appearance of Simple Tilling Shell"
+msgstr "اضبط مظهر Simple Tilling Shell"
 
 #: dist/prefs.js:70
 msgid "Show Indicator"
@@ -224,8 +224,8 @@ msgid "Behaviour"
 msgstr "السلوك"
 
 #: dist/prefs.js:190
-msgid "Configure the behaviour of Tiling Shell"
-msgstr "اضبط سلوك Tiling Shell"
+msgid "Configure the behaviour of Simple Tilling Shell"
+msgstr "اضبط سلوك Simple Tilling Shell"
 
 #: dist/prefs.js:195
 msgid "Enable Snap Assistant"
@@ -399,8 +399,8 @@ msgid "Layouts"
 msgstr "التخطيطات"
 
 #: dist/prefs.js:385
-msgid "Configure the layouts of Tiling Shell"
-msgstr "اضبط تخطيطات Tiling Shell"
+msgid "Configure the layouts of Simple Tilling Shell"
+msgstr "اضبط تخطيطات Simple Tilling Shell"
 
 #: dist/prefs.js:389 dist/prefs.js:390
 msgid "Edit layouts"
@@ -627,8 +627,8 @@ msgid "Import, export and reset"
 msgstr "الاستيراد والتصدير وإعادة التعيين"
 
 #: dist/prefs.js:780
-msgid "Import, export and reset the settings of Tiling Shell"
-msgstr "استيراد إعدادات Tiling Shell وتصديرها وإعادة تعيينها"
+msgid "Import, export and reset the settings of Simple Tilling Shell"
+msgstr "استيراد إعدادات Simple Tilling Shell وتصديرها وإعادة تعيينها"
 
 #: dist/prefs.js:785 dist/prefs.js:786
 msgid "Export settings"

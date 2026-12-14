@@ -1,12 +1,12 @@
-# German translations for Tiling Shell.
+# German translations for Simple Tilling Shell.
 # Copyright (C) 2025 THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the Tiling Shell package.
+# This file is distributed under the same license as the Simple Tilling Shell package.
 # Christoph Haas <christoph.h44z@gmail.com>, 2025.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Tiling Shell\n"
+"Project-Id-Version: Simple Tilling Shell\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-19 20:46+0200\n"
 "PO-Revision-Date: 2026-04-25 16:24+0200\n"
@@ -104,8 +104,8 @@ msgid "Appearance"
 msgstr "Erscheinungsbild"
 
 #: dist/prefs.js:65
-msgid "Configure the appearance of Tiling Shell"
-msgstr "Das Erscheinungsbild der Tiling Shell konfigurieren"
+msgid "Configure the appearance of Simple Tilling Shell"
+msgstr "Das Erscheinungsbild der Simple Tilling Shell konfigurieren"
 
 #: dist/prefs.js:70
 msgid "Show Indicator"
@@ -230,8 +230,8 @@ msgid "Behaviour"
 msgstr "Verhalten"
 
 #: dist/prefs.js:190
-msgid "Configure the behaviour of Tiling Shell"
-msgstr "Verhalten der Tiling Shell konfigurieren"
+msgid "Configure the behaviour of Simple Tilling Shell"
+msgstr "Verhalten der Simple Tilling Shell konfigurieren"
 
 #: dist/prefs.js:195
 msgid "Enable Snap Assistant"
@@ -453,8 +453,8 @@ msgid "Layouts"
 msgstr "Layouts"
 
 #: dist/prefs.js:406
-msgid "Configure the layouts of Tiling Shell"
-msgstr "Konfigurieren Sie die Layouts der Tiling Shell"
+msgid "Configure the layouts of Simple Tilling Shell"
+msgstr "Konfigurieren Sie die Layouts der Simple Tilling Shell"
 
 #: dist/prefs.js:410 dist/prefs.js:411
 msgid "Edit layouts"
@@ -695,9 +695,9 @@ msgid "Import, export and reset"
 msgstr "Importieren, exportieren und zurücksetzen"
 
 #: dist/prefs.js:808
-msgid "Import, export and reset the settings of Tiling Shell"
+msgid "Import, export and reset the settings of Simple Tilling Shell"
 msgstr ""
-"Einstellungen der Tiling Shell importieren, exportieren und zurücksetzen"
+"Einstellungen der Simple Tilling Shell importieren, exportieren und zurücksetzen"
 
 #: dist/prefs.js:813 dist/prefs.js:814
 msgid "Export settings"

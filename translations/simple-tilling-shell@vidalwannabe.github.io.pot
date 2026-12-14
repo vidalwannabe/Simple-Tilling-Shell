@@ -103,7 +103,7 @@ msgid "Appearance"
 msgstr ""
 
 #: dist/prefs.js:65
-msgid "Configure the appearance of Tiling Shell"
+msgid "Configure the appearance of Simple Tilling Shell"
 msgstr ""
 
 #: dist/prefs.js:70
@@ -227,7 +227,7 @@ msgid "Behaviour"
 msgstr ""
 
 #: dist/prefs.js:190
-msgid "Configure the behaviour of Tiling Shell"
+msgid "Configure the behaviour of Simple Tilling Shell"
 msgstr ""
 
 #: dist/prefs.js:195
@@ -422,7 +422,7 @@ msgid "Layouts"
 msgstr ""
 
 #: dist/prefs.js:406
-msgid "Configure the layouts of Tiling Shell"
+msgid "Configure the layouts of Simple Tilling Shell"
 msgstr ""
 
 #: dist/prefs.js:410 dist/prefs.js:411
@@ -654,7 +654,7 @@ msgid "Import, export and reset"
 msgstr ""
 
 #: dist/prefs.js:808
-msgid "Import, export and reset the settings of Tiling Shell"
+msgid "Import, export and reset the settings of Simple Tilling Shell"
 msgstr ""
 
 #: dist/prefs.js:813 dist/prefs.js:814

@@ -1,11 +1,11 @@
-# Georgian translation for tilingshell
-# Copyright (c) 2025 tilingshell's authors
-# This file is distributed under the same license as the tilingshell package.
+# Georgian translation for simple-tilling-shell
+# Copyright (c) 2025 simple-tilling-shell's authors
+# This file is distributed under the same license as the simple-tilling-shell package.
 # Ekaterine Papava <papava.e@gtu.ge>, 2025.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: tilingshell\n"
+"Project-Id-Version: simple-tilling-shell\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-19 20:46+0200\n"
 "PO-Revision-Date: 2025-12-13 06:31+0100\n"
@@ -103,8 +103,8 @@ msgid "Appearance"
 msgstr "გარეგნობა"
 
 #: dist/prefs.js:65
-msgid "Configure the appearance of Tiling Shell"
-msgstr "Tiling Shell-ის გარეგნობის მორგება"
+msgid "Configure the appearance of Simple Tilling Shell"
+msgstr "Simple Tilling Shell-ის გარეგნობის მორგება"
 
 #: dist/prefs.js:70
 msgid "Show Indicator"
@@ -228,8 +228,8 @@ msgid "Behaviour"
 msgstr "ქცევა"
 
 #: dist/prefs.js:190
-msgid "Configure the behaviour of Tiling Shell"
-msgstr "Tiling Shell-ის ქცევის მორგება"
+msgid "Configure the behaviour of Simple Tilling Shell"
+msgstr "Simple Tilling Shell-ის ქცევის მორგება"
 
 #: dist/prefs.js:195
 msgid "Enable Snap Assistant"
@@ -428,8 +428,8 @@ msgid "Layouts"
 msgstr "განლაგებები"
 
 #: dist/prefs.js:406
-msgid "Configure the layouts of Tiling Shell"
-msgstr "Tiling Shell-ის განლაგებების მორგება"
+msgid "Configure the layouts of Simple Tilling Shell"
+msgstr "Simple Tilling Shell-ის განლაგებების მორგება"
 
 #: dist/prefs.js:410 dist/prefs.js:411
 msgid "Edit layouts"
@@ -670,8 +670,8 @@ msgid "Import, export and reset"
 msgstr "შემოტანა, გატანა და ჩამოყრა"
 
 #: dist/prefs.js:808
-msgid "Import, export and reset the settings of Tiling Shell"
-msgstr "Tiling Shell-ის პარამეტრების შემოტანა, გატანა და ჩამოყრა"
+msgid "Import, export and reset the settings of Simple Tilling Shell"
+msgstr "Simple Tilling Shell-ის პარამეტრების შემოტანა, გატანა და ჩამოყრა"
 
 #: dist/prefs.js:813 dist/prefs.js:814
 msgid "Export settings"

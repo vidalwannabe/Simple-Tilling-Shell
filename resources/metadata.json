@@ -1,7 +1,7 @@
 {
-  "name": "Tiling Shell",
-  "description": "Extend Gnome Shell with advanced tiling window management. Supports multiple monitors, Windows 11 Snap Assistant, Fancy Zones, automatic tiling, keyboard shortcuts, customised tiling layouts and more!",
-  "uuid": "tilingshell@ferrarodomenico.com",
+  "name": "Simple Tilling Shell",
+  "description": "Window tiling, custom layouts and keyboard shortcuts. Independent fork of Tiling Shell by Domenico Ferraro.",
+  "uuid": "simple-tilling-shell@vidalwannabe.github.io",
   "shell-version": [
     "42",
     "43",
@@ -16,11 +16,7 @@
   ],
   "version": 99,
   "version-name": "18.1",
-  "url": "https://github.com/domferr/tilingshell",
-  "settings-schema": "org.gnome.shell.extensions.tilingshell",
-  "gettext-domain": "tilingshell",
-  "donations": {
-    "kofi": "domferr",
-    "patreon": "domferr"
-  }
+  "url": "https://github.com/vidalwannabe/Simple-Tilling-Shell",
+  "settings-schema": "org.gnome.shell.extensions.simple-tilling-shell",
+  "gettext-domain": "simple-tilling-shell"
 }

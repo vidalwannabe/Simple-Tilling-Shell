@@ -104,8 +104,8 @@ msgid "Appearance"
 msgstr "Vzhled"
 
 #: dist/prefs.js:65
-msgid "Configure the appearance of Tiling Shell"
-msgstr "Nastavení vzhledu Tiling Shell"
+msgid "Configure the appearance of Simple Tilling Shell"
+msgstr "Nastavení vzhledu Simple Tilling Shell"
 
 #: dist/prefs.js:70
 msgid "Show Indicator"
@@ -229,8 +229,8 @@ msgid "Behaviour"
 msgstr "Chování"
 
 #: dist/prefs.js:190
-msgid "Configure the behaviour of Tiling Shell"
-msgstr "Nastavení chování Tiling Shell"
+msgid "Configure the behaviour of Simple Tilling Shell"
+msgstr "Nastavení chování Simple Tilling Shell"
 
 #: dist/prefs.js:195
 msgid "Enable Snap Assistant"
@@ -439,8 +439,8 @@ msgid "Layouts"
 msgstr "Rozvržení"
 
 #: dist/prefs.js:406
-msgid "Configure the layouts of Tiling Shell"
-msgstr "Nastavení rozvržení Tiling Shell"
+msgid "Configure the layouts of Simple Tilling Shell"
+msgstr "Nastavení rozvržení Simple Tilling Shell"
 
 #: dist/prefs.js:410 dist/prefs.js:411
 msgid "Edit layouts"
@@ -672,8 +672,8 @@ msgid "Import, export and reset"
 msgstr "Import, export a reset"
 
 #: dist/prefs.js:808
-msgid "Import, export and reset the settings of Tiling Shell"
-msgstr "Importujte, exportujte a resetujte nastavení Tiling Shell"
+msgid "Import, export and reset the settings of Simple Tilling Shell"
+msgstr "Importujte, exportujte a resetujte nastavení Simple Tilling Shell"
 
 #: dist/prefs.js:813 dist/prefs.js:814
 msgid "Export settings"

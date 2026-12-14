@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Tiling Shell\n"
+"Project-Id-Version: Simple Tilling Shell\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-13 19:24+0200\n"
 "PO-Revision-Date: 2026-10-13 19:30+0200\n"
@@ -17,58 +17,58 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:7
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:7
 msgid "Last version installed"
 msgstr "Ostatnia zainstalowana wersja"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:8
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:8
 msgid "Last version installed of this extension."
 msgstr "Ostatnia wersja tego rozszerzenia."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:12
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:12
 msgid "Enable tiling system"
 msgstr "Włącz system układania okien"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:13
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:13
 msgid "Hold CTRL while moving a window to tile it."
 msgstr "Przytrzymaj klawisz CTRL podczas przesuwania okna, aby je ułożyć."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:17
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:17
 msgid "Tiling system activation key"
 msgstr "Klawisz aktywacji systemu układania okien"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:18
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:18
 msgid "Which key to hold while moving a window to activate the tiling system."
 msgstr ""
 "Klawisz do przytrzymania podczas przesuwania okna, aby włączyć system "
 "układania okien."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:22
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:22
 msgid "Tiling system deactivation key"
 msgstr "Klawisz deaktywacji systemu układania okien"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:23
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:23
 msgid ""
 "Which key to hold while moving a window to deactivate the tiling system."
 msgstr ""
 "Klawisz do przytrzymania podczas przesuwania okna, aby wyłączyć system "
 "układania okien."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:27
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:27
 msgid "Enable snap assist"
 msgstr "Włącz Asystenta przyciągania"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:28
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:28
 msgid "Move the window on top of the screen to snap assist it."
 msgstr ""
 "Przesuń okno na górną krawędź ekranu, aby wywołać Asystenta przyciągania."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:32
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:32
 #: src/prefs.ts:224
 msgid "Sync layout when tiling with Snap Assistant"
 msgstr "Synchronizuj układ podczas układania za pomocą Asystenta przyciągania"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:33
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:33
 msgid ""
 "Change the desktop layout to match the layout used when tiling a window with "
 "Snap Assistant."
@@ -76,140 +76,140 @@ msgstr ""
 "Zmień układ pulpitu tak, aby odpowiadał układowi używanemu podczas układania "
 "okna za pomocą Asystenta przyciągania."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:37
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:37
 msgid "Shows indicator"
 msgstr "Pokaż wskaźnik"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:38
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:38
 msgid "Shows an indicator on top panel."
 msgstr "Wyświetla wskaźnik na górnym panelu."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:42
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:42
 #: src/prefs.ts:89
 msgid "Inner gaps"
 msgstr "Przerwy wewnętrzne"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:43
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:43
 msgid "Internal gaps between tiles in a layout."
 msgstr "Wewnętrzne przerwy między kafelkami w układzie."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:47
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:47
 #: src/prefs.ts:96
 msgid "Outer gaps"
 msgstr "Przerwy zewnętrzne"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:48
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:48
 msgid "External gaps between the layout and the monitor borders."
 msgstr "Zewnętrzne przerwy między układem a granicami monitora."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:52
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:52
 #: src/prefs.ts:261
 msgid "Span multiple tiles"
 msgstr "Rozciągnij na wiele kafelków"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:53
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:53
 msgid "Hold ALT to span multiple tiles."
 msgstr "Przytrzymaj klawisz ALT, aby rozciągnąć na wiele kafelków."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:57
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:57
 msgid "Key to span multiple tiles"
 msgstr "Klawisz do rozciągania na wiele kafelków"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:58
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:58
 msgid "Which key to hold to span multiple tiles."
 msgstr "Klawisz do przytrzymania, aby rozciągnąć na wiele kafelków."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:62
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:62
 #: src/prefs.ts:458
 msgid "Layouts"
 msgstr "Układy"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:63
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:63
 msgid "The layouts available to the tiling managers and the snap assist."
 msgstr "Układy dostępne dla menedżerów układania i Asystenta przyciągania."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:67
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:67
 msgid "Selected layouts"
 msgstr "Wybrane układy"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:68
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:68
 msgid "Each monitor's active layout used by the monitor tiling manager."
 msgstr ""
 "Aktywny układ każdego monitora używany przez menedżera układania monitora."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:72
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:72
 #: src/prefs.ts:289
 msgid "Restore window size"
 msgstr "Przywróć rozmiar okna"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:73
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:73
 msgid "Restore the windows to their original size when untiled."
 msgstr "Przywracaj okna do ich oryginalnego rozmiaru po usunięciu z układu."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:77
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:77
 #: src/prefs.ts:867
 msgid "Enable next/previous window focus to wrap around"
 msgstr "Włącz zawijanie aktywnego okna do następnego/poprzedniego"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:78
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:78
 #: src/prefs.ts:869
 msgid "When focusing next or previous window, wrap around at the window edge"
 msgstr ""
 "Podczas przełączania na następne lub poprzednie aktywne okno, zawijaj po "
 "osiągnięciu krawędzi okien"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:82
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:82
 #: src/prefs.ts:876
 msgid "Restrict directional focus to tiled windows"
 msgstr "Ogranicz nawigację kierunkową do ułożonych okien"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:83
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:83
 #: src/prefs.ts:878
 msgid "When using directional focus navigation, only consider tiled windows"
 msgstr ""
 "Podczas korzystania z nawigacji kierunkowej uwzględniaj tylko ułożone okna"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:87
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:87
 #: src/prefs.ts:280
 msgid "Enable auto-resize of the complementing tiled windows"
 msgstr "Włącz automatyczną zmianę rozmiaru sąsiednich ułożonych okien"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:88
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:88
 msgid ""
 "When a tiled window is resized, auto-resize the other tiled windows near it."
 msgstr ""
 "Gdy rozmiar ułożonego okna jest zmieniany, automatycznie zmień rozmiar "
 "sąsiednich ułożonych okien."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:92
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:92
 msgid "Enable Snap Assistant blur"
 msgstr "Włącz rozmycie asystenta przyciągania"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:93
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:93
 msgid "Blur snap assistant"
 msgstr "Rozmycie Asystenta przyciągania"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:97
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:97
 msgid "Enable selected tile preview blur"
 msgstr "Włącz rozmycie podglądu wybranego kafelka"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:98
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:98
 msgid "Blur selected tile previews"
 msgstr "Rozmyj podglądy wybranych kafelków"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:102
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:102
 msgid "Enable keybindings"
 msgstr "Włącz skróty klawiszowe"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:103
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:103
 msgid "Move focused window through tiles by using keybindings."
 msgstr "Przenieś aktywne okno przez kafelki, używając skrótów klawiszowych."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:107
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:107
 msgid "Enable auto tiling"
 msgstr "Włącz automatyczne układanie"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:108
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:108
 msgid ""
 "Automatically tile a new window to the best tile according to the current "
 "layout."
@@ -217,12 +217,12 @@ msgstr ""
 "Automatycznie układaj nowe okno do najlepszego kafelka zgodnie z bieżącym "
 "układem."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:112
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:112
 #: src/prefs.ts:316
 msgid "Raise tiled windows together"
 msgstr "Podnoś ułożone okna razem"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:113
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:113
 msgid ""
 "When one tiled window is raised, raise all tiled windows into the foreground "
 "together."
@@ -230,11 +230,11 @@ msgstr ""
 "Gdy jedno ułożone okno zostanie przeniesione na wierzch, przenieś na wierzch "
 "wszystkie ułożone okna jednocześnie."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:117
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:117
 msgid "Raise tiled windows on current display only"
 msgstr "Podnoś ułożone okna tylko na bieżącym ekranie"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:118
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:118
 msgid ""
 "When raising tiled windows together, only raise tiled windows on the same "
 "display as the window being raised."
@@ -242,42 +242,42 @@ msgstr ""
 "Podczas jednoczesnego podnoszenia ułożonych okien, podnoś tylko te, które "
 "znajdują się na tym samym ekranie, co podnoszone okno."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:122
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:122
 msgid "Overridden settings"
 msgstr "Nadpisane ustawienia"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:123
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:123
 msgid "The settings that are overridden and their old value."
 msgstr "Ustawienia, które są nadpisane, oraz ich stara wartość."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:127
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:127
 msgid "Active Screen Edges"
 msgstr "Aktywne krawędzie ekranu"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:128
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:128
 msgid ""
 "Drag windows against the top, left and right screen edges to resize them."
 msgstr ""
 "Przeciągnij okna do górnej, lewej lub prawej krawędzi ekranu, aby zmienić "
 "ich rozmiar."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:132
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:132
 msgid "Drag agains top edge to maximize window"
 msgstr "Przeciągnij do górnej krawędzi, aby zmaksymalizować okno"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:133
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:133
 #: src/prefs.ts:366
 msgid "Drag windows against the top edge to maximize them"
 msgstr "Przeciągnij okna do górnej krawędzi, aby je zmaksymalizować"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:137
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:137
 #: src/prefs.ts:298
 msgid "Add snap assistant and auto-tile buttons to window menu"
 msgstr ""
 "Dodaj przyciski Asystenta przyciągania i automatycznego układania do menu "
 "okna"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:138
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:138
 msgid ""
 "Add snap assistant and auto-tile buttons in the menu that shows up when you "
 "right click on a window title."
@@ -285,11 +285,11 @@ msgstr ""
 "Dodaj przyciski Asystenta przyciągania i automatycznego układania do menu "
 "wyświetlanego po kliknięciu prawym przyciskiem myszy na pasku tytułu okna."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:142
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:142
 msgid "Add tiled windows group to alt+tab menu"
 msgstr "Dodaj grupę ułożonych okien do menu ALT+TAB"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:143
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:143
 msgid ""
 "Add the tiled windows to the alt+tab menu to open all the tiled windows at "
 "once"
@@ -297,131 +297,131 @@ msgstr ""
 "Dodaj ułożone okna do menu ALT+TAB, aby otworzyć wszystkie ułożone okna "
 "jednocześnie"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:147
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:147
 #: src/prefs.ts:111
 msgid "Snap Assistant threshold"
 msgstr "Progi Asystenta przyciągania"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:148
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:148
 msgid "Snap Assistant's threshold to enlarge, shrink, open and close it."
 msgstr ""
 "Progi Asystenta przyciągania do powiększania, pomniejszania, otwierania i "
 "zamykania."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:152
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:152
 msgid "Quarter tiling threshold"
 msgstr "Próg aktywacji ćwiartkowego układania"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:153
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:153
 msgid "Threshold to trigger quarter tiling."
 msgstr "Próg aktywacji ćwiartkowego układania."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:157
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:157
 #: src/prefs.ts:394
 msgid "Edge tiling offset"
 msgstr "Przesunięcie krawędzi układania"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:158
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:158
 msgid "Offset to trigger edge tiling (left and right edge)."
 msgstr ""
 "Przesunięcie do aktywacji układania krawędziowego (lewa i prawa krawędź)."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:162
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:162
 msgid "Enable window border"
 msgstr "Włącz obramowanie okna"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:163
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:163
 msgid "Show a border around focused window."
 msgstr "Pokaż obramowanie wokół aktywnego okna."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:167
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:167
 msgid "Focused window border color"
 msgstr "Kolor obramowania aktywnego okna"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:168
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:168
 msgid "The color of the focused window's border."
 msgstr "Kolor obramowania aktywnego okna."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:172
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:172
 msgid "Use custom color"
 msgstr "Użyj własnego koloru"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:173
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:173
 msgid "Use the color defined here for the focused window's border."
 msgstr "Użyj zdefiniowanego tutaj koloru dla obramowania aktywnego okna."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:177
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:177
 msgid "Focused window border width"
 msgstr "Szerokość obramowania aktywnego okna"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:178
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:178
 msgid "The width of the focused window's border."
 msgstr "Szerokość obramowania aktywnego okna."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:182
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:182
 msgid "Enable smart window border radius"
 msgstr "Włącz inteligentny promień obramowania okna"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:183
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:183
 msgid "Dinamically adapt to the window's border radius."
 msgstr "Dynamicznie dopasowuj do rzeczywistego promienia obramowania okna."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:187
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:187
 msgid "Snap assistant animation time (milliseconds)"
 msgstr "Czas trwania animacji Asystenta przyciągania (w milisekundach)"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:188
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:188
 msgid "Animation time in milliseconds of the snap assistant"
 msgstr "Czas trwania animacji Asystenta przyciągania w milisekundach"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:192
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:192
 msgid "Tile animation time (milliseconds)"
 msgstr "Czas trwania animacji kafelka (w milisekundach)"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:193
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:193
 msgid "Animation time in milliseconds of the tiles"
 msgstr "Czas trwania animacji kafelków w milisekundach"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:197
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:197
 #: src/prefs.ts:429
 msgid "Enable window suggestions for the tiling system"
 msgstr "Włącz podpowiedzi okien dla systemu układania"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:198
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:198
 msgid ""
 "Provides smart suggestions to fill empty tiles when using the tiling system."
 msgstr ""
 "Wyświetlaj inteligentne podpowiedzi wypełniania pustych kafelków podczas "
 "korzystania z systemu układania."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:202
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:202
 #: src/prefs.ts:438
 msgid "Enable window suggestions for the snap assistant"
 msgstr "Włącz podpowiedzi okien dla Asystenta przyciągania"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:203
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:203
 msgid ""
 "Offers suggestions to populate empty tiles when using the snap assistant."
 msgstr ""
 "Wyświetlaj podpowiedzi wypełniania pustych kafelków podczas korzystania z "
 "Asystenta przyciągania."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:207
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:207
 #: src/prefs.ts:447
 msgid "Enable window suggestions for screen edge tiling"
 msgstr "Włącz podpowiedzi okien dla układania przy krawędziach ekranu"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:208
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:208
 msgid "Suggests windows to occupy empty tiles when tiling to screen edges."
 msgstr ""
 "Sugeruje okna do zajęcia pustych kafelków podczas układania przy krawędziach "
 "ekranu."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:212
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:212
 msgid "Edge tiling behavior"
 msgstr "Zachowanie układania przy krawędziach"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:213
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:213
 msgid ""
 "Controls how windows snap to screen edges:\\n'default' (corners snap to "
 "quarters, edges to halves),\\n'adaptive' (snap to layout tiles by column),"
@@ -431,12 +431,12 @@ msgstr ""
 "ćwiartek, krawędzie do połówek),\\n'adaptive' (przyciągaj do kafelków układu "
 "kolumnami),\\n'granular' (przyciągaj do dokładnego kafelka pod kursor)."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:218
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:218
 #: src/prefs.ts:339
 msgid "Sync layout across workspaces"
 msgstr "Synchronizuj układ między obszarami roboczymi"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:219
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:219
 msgid ""
 "When a layout is selected, apply it to all workspaces instead of just the "
 "active one."
@@ -444,96 +444,96 @@ msgstr ""
 "Gdy wybrano układ, zastosuj go do wszystkich obszarów roboczych zamiast "
 "tylko do aktywnego."
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:225
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:225
 msgid "Move focused window to the tile to its right"
 msgstr "Przenieś aktywne okno do kafelka po prawej"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:229
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:229
 msgid "Move focused window to the tile to its left"
 msgstr "Przenieś aktywne okno do kafelka po lewej"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:233
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:233
 msgid "Move focused window to the tile above"
 msgstr "Przenieś aktywne okno do kafelka powyżej"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:237
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:237
 msgid "Move focused window to the tile below"
 msgstr "Przenieś aktywne okno do kafelka poniżej"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:241
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:241
 msgid "Span focused window to the tile to its right"
 msgstr "Rozciągnij aktywne okno na kafelek po prawej"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:245
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:245
 msgid "Span focused window to the tile to its left"
 msgstr "Rozciągnij aktywne okno na kafelek po lewej"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:249
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:249
 msgid "Span focused window to the tile above"
 msgstr "Rozciągnij aktywne okno na kafelek powyżej"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:253
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:253
 msgid "Span focused window to the tile below"
 msgstr "Rozciągnij aktywne okno na kafelek poniżej"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:257
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:257
 msgid "Resize the focused window to span all tiles"
 msgstr "Rozciągnij aktywne okno na wszystkie kafelki"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:261
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:261
 msgid "Untile the focused window"
 msgstr "Usuń aktywne okno z układu"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:265
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:265
 #: src/prefs.ts:705
 msgid "Untile all windows from current workspace"
 msgstr "Usuń wszystkie okna z układu na bieżącym obszarze roboczym"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:269
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:269
 #: src/prefs.ts:713
 msgid "Move the focused window to the center of the screen"
 msgstr "Przenieś aktywne okno na środek ekranu"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:273
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:273
 msgid "Focus the window to the right the current focused window"
 msgstr "Aktywuj okno po prawej od bieżącego aktywnego okna"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:277
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:277
 #: src/prefs.ts:729
 msgid "Focus the window to the left of the current focused window"
 msgstr "Aktywuj okno po lewej stronie od aktualnie aktywnego okna"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:281
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:281
 #: src/prefs.ts:736
 msgid "Focus the window above the current focused window"
 msgstr "Aktywuj okno powyżej aktualnie aktywnego okna"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:285
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:285
 #: src/prefs.ts:743
 msgid "Focus the window below the current focused window"
 msgstr "Aktywuj okno poniżej aktualnie aktywnego okna"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:289
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:289
 #: src/prefs.ts:750
 msgid "Focus the window next to the current focused window"
 msgstr "Aktywuj następne okno obok aktualnie aktywnego"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:293
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:293
 #: src/prefs.ts:757
 msgid "Focus the window prior to the current focused window"
 msgstr "Aktywuj poprzednie okno obok aktualnie aktywnego"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:297
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:297
 #: src/prefs.ts:765
 msgid "Minimize all the other windows and show only the focused window"
 msgstr "Zminimalizuj wszystkie inne okna i pokaż tylko aktywne okno"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:301
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:301
 #: src/prefs.ts:773
 msgid "Cycle through available workspace layouts"
 msgstr "Przełączaj dostępne układy obszaru roboczego"
 
-#: resources/schemas/org.gnome.shell.extensions.tilingshell.gschema.xml:305
+#: resources/schemas/org.gnome.shell.extensions.simple-tilling-shell.gschema.xml:305
 msgid "Cycle backwards through available workspace layouts"
 msgstr "Przełączaj wstecz dostępne układy obszaru roboczego"
 
@@ -623,7 +623,7 @@ msgid "Appearance"
 msgstr "Wygląd"
 
 #: src/prefs.ts:77
-msgid "Configure the appearance of Tiling Shell"
+msgid "Configure the appearance of Simple Tilling Shell"
 msgstr "Skonfiguruj wygląd Układania okien"
 
 #: src/prefs.ts:83
@@ -736,7 +736,7 @@ msgid "Behaviour"
 msgstr "Zachowanie"
 
 #: src/prefs.ts:211
-msgid "Configure the behaviour of Tiling Shell"
+msgid "Configure the behaviour of Simple Tilling Shell"
 msgstr "Skonfiguruj zachowanie Układania okien"
 
 #: src/prefs.ts:217
@@ -905,7 +905,7 @@ msgstr ""
 "ekranu"
 
 #: src/prefs.ts:459
-msgid "Configure the layouts of Tiling Shell"
+msgid "Configure the layouts of Simple Tilling Shell"
 msgstr "Skonfiguruj układy Układania okien"
 
 #: src/prefs.ts:464 src/prefs.ts:465
@@ -1085,7 +1085,7 @@ msgid "Import, export and reset"
 msgstr "Import, eksport i reset"
 
 #: src/prefs.ts:887
-msgid "Import, export and reset the settings of Tiling Shell"
+msgid "Import, export and reset the settings of Simple Tilling Shell"
 msgstr "Importuj, eksportuj i resetuj ustawienia Układania okien"
 
 #: src/prefs.ts:893 src/prefs.ts:894
