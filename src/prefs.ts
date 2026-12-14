@@ -64,6 +64,7 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
     fillPreferencesWindow(window: Adw.PreferencesWindow): Promise<void> {
         Settings.initialize(this.getSettings());
         this.loadCssAndResources();
+        window.set_default_size(600, 900);
 
         const prefsPage = new Adw.PreferencesPage({
             name: 'general',
@@ -73,10 +74,10 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         window.add(prefsPage);
 
         this._addAppearance(prefsPage);
-        this._addBehaviour(prefsPage);
         this._addScreenEdges(prefsPage);
         this._addSuggestions(prefsPage);
         this._addLayouts(prefsPage, window);
+        this._addBehaviour(prefsPage);
         this._addShortcuts(prefsPage, window);
         this._addBackups(prefsPage, window);
 
