@@ -50,7 +50,6 @@ class SnapAssistContent extends St.BoxLayout {
     private _showing: boolean;
     private _signals: SignalHandling;
     private _snapAssistLayouts: SnapAssistLayout[];
-    private _isEnlarged = false;
     private _hoveredInfo: [SnapAssistTile, SnapAssistLayout] | undefined;
     private _padding: number;
     private _snapAssistantThreshold: number;
@@ -69,7 +68,6 @@ class SnapAssistContent extends St.BoxLayout {
 
         this._signals = new SignalHandling();
         this._snapAssistLayouts = [];
-        this._isEnlarged = false;
         this._showing = true;
         this._padding = 0;
         this._snapAssistantAnimationTime = 100;
@@ -147,11 +145,12 @@ class SnapAssistContent extends St.BoxLayout {
         if (!this._showing) return;
 
         this._showing = false;
-        this._isEnlarged = false;
+        this._hoveredInfo?.[0].set_hover(false);
+        this._hoveredInfo = undefined;
         this.set_x(this._container.width / 2 - this.width / 2);
 
         this.ease({
-            y: this._desiredY,
+            y: -this.height,
             opacity: 0,
             duration: ease ? this._snapAssistantAnimationTime : 0,
             mode: Clutter.AnimationMode.EASE_OUT_QUAD,
@@ -162,14 +161,7 @@ class SnapAssistContent extends St.BoxLayout {
     }
 
     private get _desiredY(): number {
-        return this._isEnlarged
-            ? Math.max(
-                  0,
-                  this._snapAssistantThreshold -
-                      this.height / 2 +
-                      this._padding,
-              )
-            : -this.height + this._padding;
+        return Math.max(0, this._snapAssistantThreshold - this.height / 2 + this._padding);
     }
 
     private open(ease: boolean = false) {
@@ -227,13 +219,10 @@ class SnapAssistContent extends St.BoxLayout {
         currPointerPos: { x: number; y: number },
         ease: boolean = false,
     ) {
-        const wasEnlarged = this._isEnlarged;
+        const wasShowing = this._showing;
         this.handleOpening(window, currPointerPos, ease);
-        if (!this._showing || !this._isEnlarged) {
-            if (this._hoveredInfo) this._hoveredInfo[0].set_hover(false);
-
-            this._hoveredInfo = undefined;
-            if (wasEnlarged) {
+        if (!this._showing) {
+            if (wasShowing) {
                 this._container.emit(
                     SNAP_ASSIST_SIGNAL,
                     new Tile({ x: 0, y: 0, width: 0, height: 0, groups: [] }),
@@ -273,51 +262,25 @@ class SnapAssistContent extends St.BoxLayout {
             }
         }
 
-        const height =
-            this.height + (this._isEnlarged ? 0 : this._snapAssistantThreshold);
+        // Keep the original activation area even when the panel is fully hidden.
         const minY = this._container.y;
-        const maxY = this._container.y + this._desiredY + height;
-        const minX = this._container.x + this.x - this._snapAssistantThreshold;
-        const maxX =
-            this._container.x +
-            this.x +
-            this.width +
-            this._snapAssistantThreshold;
+        const maxY = minY + (this._showing
+            ? this._desiredY + this.height
+            : this._snapAssistantThreshold + this._padding);
+        const left = this._container.x + (this._container.width - this.width) / 2;
+        const minX = left - this._snapAssistantThreshold;
+        const maxX = left + this.width + this._snapAssistantThreshold;
 
         const isNear =
             this.isBetween(minX, currPointerPos.x, maxX) &&
             this.isBetween(minY, currPointerPos.y, maxY);
 
-        // uncomment to show activation area debugging
-        /* global.windowGroup
-            .get_children()
-            .filter((c) => c.get_name() === 'debug')[0]
-            ?.destroy();
-        const debug = new St.Widget({
-            x: minX,
-            y: minY,
-            height: maxY - minY,
-            width: maxX - minX,
-            style: 'border: 2px solid red; border-radius: 8px;',
-            name: 'debug',
-        });
-        global.windowGroup.add_child(debug); */
-
-        if (this._showing && this._isEnlarged === isNear) return;
-
-        this._isEnlarged = isNear;
-        this.open(ease);
+        if (isNear === this._showing) return;
+        if (isNear) this.open(ease);
+        else this.close(ease);
     }
 
     private handleTileHovering(cursorPos: { x: number; y: number }): boolean {
-        if (!this._isEnlarged) {
-            const changed = this._hoveredInfo !== undefined;
-            if (this._hoveredInfo) this._hoveredInfo[0].set_hover(false);
-
-            this._hoveredInfo = undefined;
-            return changed;
-        }
-
         let newTileHovered: SnapAssistTile | undefined;
         let layoutHovered: SnapAssistLayout | undefined;
         const layoutsLen = this._snapAssistLayouts.length;
