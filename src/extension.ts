@@ -78,33 +78,11 @@ export default class TilingShellExtension extends Extension {
         this._signals?.connect(this._indicator, 'open-preferences', () => this.openPreferences());
     }
 
-    private _validateSettings() {
-        if (Settings.LAST_VERSION_NAME_INSTALLED !== '17.3') {
-            debug('apply compatibility changes for 17.3');
-
-            // if users used cycle layouts keybinding, enable the backwards one
-            Settings.gioSetting.set_strv(Settings.SETTING_CYCLE_LAYOUTS_BACKWARD, [
-                `<Shift>${Settings.gioSetting.get_strv(Settings.SETTING_CYCLE_LAYOUTS)}`
-            ]);
-        }
-    }
-
     enable(): void {
         if (this._signals) this._signals.disconnect();
         this._signals = new SignalHandling();
 
         Settings.initialize(this.getSettings());
-        if (Settings.LAST_VERSION_NAME_INSTALLED === '0') {
-
-            // Setting used for compatibility changes if necessary
-            if (this.metadata['version-name']) {
-                Settings.LAST_VERSION_NAME_INSTALLED =
-                    this.metadata['version-name'] || '0';
-            }
-        }
-
-        this._validateSettings();
-
         this._fractionalScalingEnabled = isFractionalScalingEnabled(
             new Gio.Settings({ schema: 'org.gnome.mutter' }),
         );
