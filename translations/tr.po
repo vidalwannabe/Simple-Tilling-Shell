@@ -424,23 +424,6 @@ msgstr "Ayarları sıfırla"
 msgid "Bring back the default settings"
 msgstr "Varsayılan ayarları geri yükle"
 
-msgid "Donate on ko-fi"
-msgstr "Ko-fi üzerinden bağış yap"
-
-msgid "Report a bug"
-msgstr "Hata bildir"
-
-msgid "Request a feature"
-msgstr "Özellik iste"
-
-msgid "Have issues, you want to suggest a new feature or contribute?"
-msgstr ""
-"Sorunlarınız mı var, yeni bir özellik önermek veya katkıda bulunmak mı "
-"istiyorsunuz?"
-
-msgid "Open a new issue on"
-msgstr "Yeni bir konu aç"
-
 msgid "Choose how windows snap to screen edges"
 msgstr ""
 

@@ -434,21 +434,6 @@ msgstr "Скинути налаштування"
 msgid "Bring back the default settings"
 msgstr "Повернути типові налаштування"
 
-msgid "Donate on ko-fi"
-msgstr "Фінансова підтримка на ko-fi"
-
-msgid "Report a bug"
-msgstr "Повідомити про ваду"
-
-msgid "Request a feature"
-msgstr "Запит щодо функціоналу"
-
-msgid "Have issues, you want to suggest a new feature or contribute?"
-msgstr "Маєте проблеми, хочете запропонувати новий фунціонал чи допомогти?"
-
-msgid "Open a new issue on"
-msgstr "Відкрийте нове завдання на"
-
 msgid "Choose how windows snap to screen edges"
 msgstr ""
 

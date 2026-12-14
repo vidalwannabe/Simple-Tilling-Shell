@@ -417,21 +417,6 @@ msgstr "إعادة تعيين الإعدادات"
 msgid "Bring back the default settings"
 msgstr "استعادة الإعدادات الافتراضية"
 
-msgid "Donate on ko-fi"
-msgstr "تبرّع عبر ko-fi"
-
-msgid "Report a bug"
-msgstr "الإبلاغ عن خطأ"
-
-msgid "Request a feature"
-msgstr "طلب ميزة"
-
-msgid "Have issues, you want to suggest a new feature or contribute?"
-msgstr "هل واجهت مشكلة، أو تريد اقتراح ميزة جديدة أو المساهمة؟"
-
-msgid "Open a new issue on"
-msgstr "افتح مشكلة جديدة على"
-
 msgid "Choose how windows snap to screen edges"
 msgstr "اختر كيفية التقاط النوافذ لحواف الشاشة"
 

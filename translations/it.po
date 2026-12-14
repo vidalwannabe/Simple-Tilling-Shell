@@ -441,21 +441,6 @@ msgstr "Resetta le impostazioni"
 msgid "Bring back the default settings"
 msgstr "Ripristina le impostazioni predefinite"
 
-msgid "Donate on ko-fi"
-msgstr "Fai una donazione"
-
-msgid "Report a bug"
-msgstr "Segnala un bug"
-
-msgid "Request a feature"
-msgstr "Richiedi una funzionalità"
-
-msgid "Have issues, you want to suggest a new feature or contribute?"
-msgstr "Hai problemi, vuoi suggerire una nuova funzionalità o contribuire?"
-
-msgid "Open a new issue on"
-msgstr "Apri una nuova issue su"
-
 msgid "Choose how windows snap to screen edges"
 msgstr "Scegli come le finestre vengono mosse verso i bordi dello schermo"
 

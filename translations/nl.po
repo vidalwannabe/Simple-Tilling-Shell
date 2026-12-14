@@ -426,22 +426,6 @@ msgstr "Herstel instellingen"
 msgid "Bring back the default settings"
 msgstr "Herstel de standaardinstellingen"
 
-msgid "Donate on ko-fi"
-msgstr "Doneer via ko-fi"
-
-msgid "Report a bug"
-msgstr "Meld een bug"
-
-msgid "Request a feature"
-msgstr "Vraag een functie aan"
-
-msgid "Have issues, you want to suggest a new feature or contribute?"
-msgstr ""
-"Heb je problemen of wil je een nieuwe functie voorstellen of bijdragen?"
-
-msgid "Open a new issue on"
-msgstr "Open een nieuw probleem op"
-
 msgid "Choose how windows snap to screen edges"
 msgstr ""
 

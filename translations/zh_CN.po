@@ -418,21 +418,6 @@ msgstr "恢复默认设置"
 msgid "Bring back the default settings"
 msgstr "恢复默认设置"
 
-msgid "Donate on ko-fi"
-msgstr "在 ko-fi 上捐赠"
-
-msgid "Report a bug"
-msgstr "反馈问题"
-
-msgid "Request a feature"
-msgstr "提个需求"
-
-msgid "Have issues, you want to suggest a new feature or contribute?"
-msgstr "有任何问题或者建议？"
-
-msgid "Open a new issue on"
-msgstr ""
-
 msgid "Choose how windows snap to screen edges"
 msgstr ""
 

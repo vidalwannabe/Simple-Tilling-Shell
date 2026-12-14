@@ -424,21 +424,6 @@ msgstr "Сброс настроек"
 msgid "Bring back the default settings"
 msgstr "Восстановить настройки по умолчанию"
 
-msgid "Donate on ko-fi"
-msgstr "Поддержать на Ko-fi"
-
-msgid "Report a bug"
-msgstr "Сообщить об ошибке"
-
-msgid "Request a feature"
-msgstr "Предложить новую функцию"
-
-msgid "Have issues, you want to suggest a new feature or contribute?"
-msgstr "Возникли проблемы, есть идея или хотите внести вклад?"
-
-msgid "Open a new issue on"
-msgstr "Открыть новую задачу на"
-
 msgid "Choose how windows snap to screen edges"
 msgstr "Выберите, как окна прилипают к границам экрана"
 

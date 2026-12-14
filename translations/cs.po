@@ -422,21 +422,6 @@ msgstr "Resetovat nastavení"
 msgid "Bring back the default settings"
 msgstr "Obnovte výchozí nastavení"
 
-msgid "Donate on ko-fi"
-msgstr "Darovat na ko-fi"
-
-msgid "Report a bug"
-msgstr "Nahlásit chybu"
-
-msgid "Request a feature"
-msgstr "Žádost o funkci"
-
-msgid "Have issues, you want to suggest a new feature or contribute?"
-msgstr "Máte problémy, chcete navrhnout novou funkci nebo přispět?"
-
-msgid "Open a new issue on"
-msgstr "Otevřít nový problém na"
-
 msgid "Choose how windows snap to screen edges"
 msgstr ""
 

@@ -412,21 +412,6 @@ msgstr ""
 msgid "Bring back the default settings"
 msgstr ""
 
-msgid "Donate on ko-fi"
-msgstr ""
-
-msgid "Report a bug"
-msgstr ""
-
-msgid "Request a feature"
-msgstr ""
-
-msgid "Have issues, you want to suggest a new feature or contribute?"
-msgstr ""
-
-msgid "Open a new issue on"
-msgstr ""
-
 msgid "Choose how windows snap to screen edges"
 msgstr ""
 

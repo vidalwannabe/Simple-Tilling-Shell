@@ -79,7 +79,6 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         this._addLayouts(prefsPage, window);
         this._addShortcuts(prefsPage, window);
         this._addBackups(prefsPage, window);
-        this._addFooter(prefsPage);
 
         window.searchEnabled = true;
         window.connect('close-request', () => {
@@ -883,61 +882,6 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         importExportGroup.add(resetSettingsBtn);
     }
 
-    private _addFooter(prefsPage: Adw.PreferencesPage) {
-        const footerGroup = new Adw.PreferencesGroup();
-        prefsPage.add(footerGroup);
-
-        const buttons = new Gtk.Box({
-            hexpand: false,
-            spacing: 8,
-            margin_bottom: 16,
-            halign: Gtk.Align.CENTER,
-        });
-        buttons.append(
-            this._buildLinkButton(
-                `♥︎ ${_('Donate on ko-fi')}`,
-                'https://ko-fi.com/domferr',
-            ),
-        );
-        buttons.append(
-            this._buildLinkButton(
-                _('Report a bug'),
-                'https://github.com/vidalwannabe/Simple-Tilling-Shell/issues/new?template=bug_report.md',
-            ),
-        );
-        buttons.append(
-            this._buildLinkButton(
-                _('Request a feature'),
-                'https://github.com/vidalwannabe/Simple-Tilling-Shell/issues/new?template=feature_request.md',
-            ),
-        );
-        footerGroup.add(buttons);
-
-        footerGroup.add(
-            new Gtk.Label({
-                label: _(
-                    'Have issues, you want to suggest a new feature or contribute?',
-                ),
-                margin_bottom: 4,
-            }),
-        );
-        footerGroup.add(
-            new Gtk.Label({
-                label: `${_('Open a new issue on')} <a href="https://github.com/vidalwannabe/Simple-Tilling-Shell">GitHub</a>!`,
-                useMarkup: true,
-                margin_bottom: 32,
-            }),
-        );
-
-        if (this.metadata['version-name']) {
-            footerGroup.add(
-                new Gtk.Label({
-                    label: `· Simple Tilling Shell v${this.metadata['version-name']} ·`,
-                }),
-            );
-        }
-    }
-
     _createEdgeTilingBehaviourOption(title: string, subtitle: string, iconName: string) {
         const button = new Gtk.ToggleButton({
             canFocus: true,
@@ -1186,17 +1130,6 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         dropdown.set_vexpand(false);
         dropdown.set_valign(Gtk.Align.CENTER);
         return dropdown;
-    }
-
-    _buildLinkButton(label: string, uri: string): Gtk.Button {
-        const btn = new Gtk.Button({
-            label,
-            hexpand: false,
-        });
-        btn.connect('clicked', () => {
-            Gtk.show_uri(null, uri, Gdk.CURRENT_TIME);
-        });
-        return btn;
     }
 
     _buildShortcutButtonRow(

@@ -413,21 +413,6 @@ msgstr "重設設定"
 msgid "Bring back the default settings"
 msgstr "恢復預設設定"
 
-msgid "Donate on ko-fi"
-msgstr "在 ko-fi 上捐款"
-
-msgid "Report a bug"
-msgstr "回報錯誤"
-
-msgid "Request a feature"
-msgstr "要求功能"
-
-msgid "Have issues, you want to suggest a new feature or contribute?"
-msgstr "有問題、想建議新功能或貢獻心力？"
-
-msgid "Open a new issue on"
-msgstr "開啟一個新的議題"
-
 msgid "Choose how windows snap to screen edges"
 msgstr ""
 

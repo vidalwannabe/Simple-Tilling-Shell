@@ -427,22 +427,6 @@ msgstr "პარამეტრების ნაგულისხმებ �
 msgid "Bring back the default settings"
 msgstr "ნაგულისხმევი პარამეტრების დაბრუნება"
 
-msgid "Donate on ko-fi"
-msgstr "შემოგვწირეთ ko-fi-ზე"
-
-msgid "Report a bug"
-msgstr "შეცდომის პატაკი"
-
-msgid "Request a feature"
-msgstr "ფუნქციის მოთხოვნა"
-
-msgid "Have issues, you want to suggest a new feature or contribute?"
-msgstr ""
-"გაქვთ პრობლემები, გნებავთ, შემოგვთავაზოთ ახალი ფუნქცია, ან იყოთ მოხალისე?"
-
-msgid "Open a new issue on"
-msgstr "გახსენით ახალი ბილეთი პრობლემის შესახებ ბმულზე"
-
 msgid "Choose how windows snap to screen edges"
 msgstr ""
 
