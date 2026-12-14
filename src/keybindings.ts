@@ -28,12 +28,6 @@ export default class KeyBindings extends GObject.Object {
             'move-window': {
                 param_types: [Meta.Display.$gtype, GObject.TYPE_INT], // Meta.Display, KeyBindingsDirection
             },
-            'span-window': {
-                param_types: [Meta.Display.$gtype, GObject.TYPE_INT], // Meta.Display, KeyBindingsDirection
-            },
-            'span-window-all-tiles': {
-                param_types: [Meta.Display.$gtype], // Meta.Display
-            },
             'untile-window': {
                 param_types: [Meta.Display.$gtype], // Meta.Display
             },
@@ -100,56 +94,6 @@ export default class KeyBindings extends GObject.Object {
     private _applyKeybindings(extensionSettings: Gio.Settings) {
         // Disable native keybindings for Super + Left/Right
         this._overrideNatives(extensionSettings);
-
-        Main.wm.addKeybinding(
-            Settings.SETTING_SPAN_WINDOW_RIGHT,
-            extensionSettings,
-            Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.NORMAL,
-            (display: Meta.Display) => {
-                this.emit('span-window', display, KeyBindingsDirection.RIGHT);
-            },
-        );
-
-        Main.wm.addKeybinding(
-            Settings.SETTING_SPAN_WINDOW_LEFT,
-            extensionSettings,
-            Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.NORMAL,
-            (display: Meta.Display) => {
-                this.emit('span-window', display, KeyBindingsDirection.LEFT);
-            },
-        );
-
-        Main.wm.addKeybinding(
-            Settings.SETTING_SPAN_WINDOW_UP,
-            extensionSettings,
-            Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.NORMAL,
-            (display: Meta.Display) => {
-                this.emit('span-window', display, KeyBindingsDirection.UP);
-            },
-        );
-
-        Main.wm.addKeybinding(
-            Settings.SETTING_SPAN_WINDOW_DOWN,
-            extensionSettings,
-            Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.NORMAL,
-            (display: Meta.Display) => {
-                this.emit('span-window', display, KeyBindingsDirection.DOWN);
-            },
-        );
-
-        Main.wm.addKeybinding(
-            Settings.SETTING_SPAN_WINDOW_ALL_TILES,
-            extensionSettings,
-            Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.NORMAL,
-            (display: Meta.Display) => {
-                this.emit('span-window-all-tiles', display);
-            },
-        );
 
         // untile window with keybinding
         Main.wm.addKeybinding(
@@ -400,11 +344,6 @@ export default class KeyBindings extends GObject.Object {
         Main.wm.removeKeybinding(Settings.SETTING_MOVE_WINDOW_LEFT);
         Main.wm.removeKeybinding(Settings.SETTING_MOVE_WINDOW_UP);
         Main.wm.removeKeybinding(Settings.SETTING_MOVE_WINDOW_DOWN);
-        Main.wm.removeKeybinding(Settings.SETTING_SPAN_WINDOW_RIGHT);
-        Main.wm.removeKeybinding(Settings.SETTING_SPAN_WINDOW_LEFT);
-        Main.wm.removeKeybinding(Settings.SETTING_SPAN_WINDOW_UP);
-        Main.wm.removeKeybinding(Settings.SETTING_SPAN_WINDOW_DOWN);
-        Main.wm.removeKeybinding(Settings.SETTING_SPAN_WINDOW_ALL_TILES);
         Main.wm.removeKeybinding(Settings.SETTING_UNTILE_WINDOW);
         Main.wm.removeKeybinding(Settings.SETTING_UNTILE_ALL_WINDOWS);
         Main.wm.removeKeybinding(Settings.SETTING_MOVE_WINDOW_CENTER);

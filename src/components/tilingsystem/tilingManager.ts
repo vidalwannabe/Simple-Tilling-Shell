@@ -8,11 +8,10 @@ import {
     getMonitorScalingFactor,
     getScalingFactorOf,
     getWindows,
-    isPointInsideRect,
     isTileOnContainerBorder,
     squaredEuclideanDistance,
 } from '../../utils/ui';
-import TilingLayout from '../../components/tilingsystem/tilingLayout';
+import TilingLayout from './tilingLayout';
 import SnapAssist from '../snapassist/snapAssist';
 import SelectionTilePreview from '../tilepreview/selectionTilePreview';
 import { ActivationKey, EdgeTilingMode } from '../../settings/settings';
@@ -27,7 +26,6 @@ import ExtendedWindow from './extendedWindow';
 import EdgeTilingManager from './edgeTilingManager';
 import TouchPointer from './touchPointer';
 import { KeyBindingsDirection } from '../../keybindings';
-import TilingShellWindowManager from '../../components/windowManager/tilingShellWindowManager';
 import TilingLayoutWithSuggestions from '../windowsSuggestions/tilingLayoutWithSuggestions';
 import {
     getDefaultSeat,
@@ -65,7 +63,7 @@ export class TilingManager {
     private _snapAssist: SnapAssist;
     private _workspaceTilingLayout: Map<Meta.Workspace, TilingLayout>;
     private _edgeTilingManager: EdgeTilingManager;
-    private _tilingSuggestionsLayout: TilingLayoutWithSuggestions;
+    private _tilingSuggestionsLayout?: TilingLayoutWithSuggestions;
 
     private _workArea: Mtk.Rectangle;
     private _enableScaling: boolean;
@@ -76,8 +74,8 @@ export class TilingManager {
     private _movingWindowTimerDuration: number = 15;
     private _lastCursorPos: { x: number; y: number } | null = null;
     private _grabStartPosition: { x: number; y: number } | null = null;
-    private _wasSpanMultipleTilesActivated: boolean;
-    private _wasTilingSystemActivated: boolean;
+    private _lastModifier = 0;
+    private _lastLayout?: TilingLayout;
     private _snapAssistingInfo: SnapAssistingInfo;
 
     private _movingWindowTimerId: number | null = null;
@@ -91,8 +89,6 @@ export class TilingManager {
      */
     constructor(monitor: Monitor, enableScaling: boolean) {
         this._isGrabbingWindow = false;
-        this._wasSpanMultipleTilesActivated = false;
-        this._wasTilingSystemActivated = false;
         this._snapAssistingInfo = new SnapAssistingInfo();
         this._enableScaling = enableScaling;
         this._monitor = monitor;
@@ -139,13 +135,6 @@ export class TilingManager {
             );
         }
 
-        this._tilingSuggestionsLayout = new TilingLayoutWithSuggestions(
-            buildMargin(Settings.get_inner_gaps()),
-            buildMargin(Settings.get_outer_gaps()),
-            this._workArea,
-            monitorScalingFactor,
-        );
-
         // build the selection tile
         this._selectedTilesPreview = new SelectionTilePreview({
             parent: global.windowGroup,
@@ -166,34 +155,17 @@ export class TilingManager {
      *  - handle grabbed window's movement.
      */
     public enable() {
-        this._signals.connect(
-            Settings,
-            Settings.KEY_SETTING_SELECTED_LAYOUTS,
-            () => {
-                const ws = global.workspaceManager.get_active_workspace();
-                if (!ws) return;
-
-                const layout = GlobalState.get().getSelectedLayoutOfMonitor(
-                    this._monitor.index,
-                    ws.index(),
-                );
-                this._workspaceTilingLayout.get(ws)?.relayout({ layout });
-            },
-        );
-        this._signals.connect(
-            GlobalState.get(),
-            GlobalState.SIGNAL_LAYOUTS_CHANGED,
-            () => {
-                const ws = global.workspaceManager.get_active_workspace();
-                if (!ws) return;
-
-                const layout = GlobalState.get().getSelectedLayoutOfMonitor(
-                    this._monitor.index,
-                    ws.index(),
-                );
-                this._workspaceTilingLayout.get(ws)?.relayout({ layout });
-            },
-        );
+        const refreshLayout = () => {
+            const ws = global.workspaceManager.get_active_workspace();
+            if (!ws) return;
+            const layout = GlobalState.get().getSelectedLayoutOfMonitor(
+                this._monitor.index, ws.index(),
+            );
+            this._workspaceTilingLayout.get(ws)?.relayout({ layout });
+            this._lastCursorPos = null;
+        };
+        this._signals.connect(Settings, Settings.KEY_SETTING_SELECTED_LAYOUTS, refreshLayout);
+        this._signals.connect(GlobalState.get(), GlobalState.SIGNAL_LAYOUTS_CHANGED, refreshLayout);
 
         this._signals.connect(Settings, Settings.KEY_INNER_GAPS, () => {
             const innerGaps = buildMargin(Settings.get_inner_gaps());
@@ -297,29 +269,6 @@ export class TilingManager {
             },
         );
 
-        this._signals.connect(
-            global.display,
-            'window-created',
-            (_display: Meta.Display, window: Meta.Window) => {
-                if (Settings.ENABLE_AUTO_TILING) this._autoTile(window, true);
-            },
-        );
-        this._signals.connect(
-            TilingShellWindowManager.get(),
-            'unmaximized',
-            (_, window: Meta.Window) => {
-                if (Settings.ENABLE_AUTO_TILING) this._autoTile(window, false);
-            },
-        );
-
-        // forget assigned tile when window is maximized
-        this._signals.connect(
-            TilingShellWindowManager.get(),
-            'maximized',
-            (_, window: Meta.Window) => {
-                delete (window as ExtendedWindow).assignedTile;
-            },
-        );
     }
 
     public onUntileWindow(window: Meta.Window, force: boolean): void {
@@ -335,13 +284,11 @@ export class TilingManager {
         window: Meta.Window,
         direction: KeyBindingsDirection,
         force: boolean,
-        spanFlag: boolean,
         clamp: boolean,
     ): boolean {
         let destination: { rect: Mtk.Rectangle; tile: Tile } | undefined;
         const isMaximized =
             window.maximizedHorizontally || window.maximizedVertically;
-        if (spanFlag && isMaximized) return false;
 
         const currentWs = window.get_workspace();
         const tilingLayout = this._workspaceTilingLayout.get(currentWs);
@@ -428,7 +375,6 @@ export class TilingManager {
 
         // there isn't a tile near the window
         if (!destination) {
-            if (spanFlag) return false;
 
             // handle maximize of window
             if (
@@ -443,14 +389,6 @@ export class TilingManager {
 
         if (!(window as ExtendedWindow).assignedTile && !isMaximized)
             (window as ExtendedWindow).originalSize = windowRectCopy;
-
-        if (spanFlag) {
-            destination.rect = destination.rect.union(windowRectCopy);
-            destination.tile = TileUtils.build_tile(
-                destination.rect,
-                this._workArea,
-            );
-        }
 
         if (isMaximized) unmaximizeWindow(window);
 
@@ -474,6 +412,7 @@ export class TilingManager {
             this._movingWindowTimerId = null;
         }
         this._signals.disconnect();
+        if (this._isGrabbingWindow) TouchPointer.get().reset();
         this._isGrabbingWindow = false;
         this._removeRmbFilterIfInstalled();
         this._snapAssistingInfo.update(undefined);
@@ -482,7 +421,7 @@ export class TilingManager {
         this._workspaceTilingLayout.clear();
         this._snapAssist.destroy();
         this._selectedTilesPreview.destroy();
-        this._tilingSuggestionsLayout.destroy();
+        this._tilingSuggestionsLayout?.destroy();
     }
 
     public set workArea(newWorkArea: Mtk.Rectangle) {
@@ -540,26 +479,6 @@ export class TilingManager {
             },
         );
 
-        // workaround for gnome-shell bug https://gitlab.gnome.org/GNOME/gnome-shell/-/issues/2857
-        if (
-            Settings.ENABLE_BLUR_SNAP_ASSISTANT ||
-            Settings.ENABLE_BLUR_SELECTED_TILEPREVIEW
-        ) {
-            this._signals.connect(window, 'position-changed', () => {
-                if (Settings.ENABLE_BLUR_SELECTED_TILEPREVIEW) {
-                    this._selectedTilesPreview
-                        .get_effect('blur')
-                        ?.queue_repaint();
-                }
-                if (Settings.ENABLE_BLUR_SNAP_ASSISTANT) {
-                    this._snapAssist
-                        .get_first_child()
-                        ?.get_effect('blur')
-                        ?.queue_repaint();
-                }
-            });
-        }
-
         this._isGrabbingWindow = true;
         this._installRmbFilterIfNeeded();
         this._movingWindowTimerId = GLib.timeout_add(
@@ -574,8 +493,7 @@ export class TilingManager {
     private _anyActivationKeyIsRmb(): boolean {
         return (
             Settings.TILING_SYSTEM_ACTIVATION_KEY === ActivationKey.RIGHT_BUTTON ||
-            Settings.TILING_SYSTEM_DEACTIVATION_KEY === ActivationKey.RIGHT_BUTTON ||
-            Settings.SPAN_MULTIPLE_TILES_ACTIVATION_KEY === ActivationKey.RIGHT_BUTTON
+            Settings.TILING_SYSTEM_DEACTIVATION_KEY === ActivationKey.RIGHT_BUTTON
         );
     }
 
@@ -685,15 +603,25 @@ export class TilingManager {
 
         const currentWs = window.get_workspace();
         const tilingLayout = this._workspaceTilingLayout.get(currentWs);
-        if (!tilingLayout) return GLib.SOURCE_REMOVE;
+        if (!tilingLayout) return GLib.SOURCE_CONTINUE;
 
-        this._edgeTilingManager.workspaceIndex = currentWs.index();
+        const [x, y, modifier] = TouchPointer.get().isTouchDeviceActive()
+            ? TouchPointer.get().get_pointer(window)
+            : global.get_pointer();
+        // Ignore stationary polls before allocating rectangles or reading preferences.
+        if (this._lastLayout === tilingLayout &&
+            this._lastCursorPos?.x === x && this._lastCursorPos.y === y &&
+            this._lastModifier === modifier) return GLib.SOURCE_CONTINUE;
+        this._lastLayout = tilingLayout;
+        this._lastModifier = modifier;
+        const currPointerPos = { x, y };
+        this._lastCursorPos = currPointerPos;
 
         // if the window was moved into another monitor and it is still grabbed
         if (
             !window.allows_resize() ||
             !window.allows_move() ||
-            !this._isPointerInsideThisMonitor(window)
+            !this._isPointerInsideThisMonitor(x, y)
         ) {
             tilingLayout.close();
             this._selectedTilesPreview.close(true);
@@ -704,12 +632,8 @@ export class TilingManager {
             return GLib.SOURCE_CONTINUE;
         }
 
-        const [x, y, modifier] = TouchPointer.get().isTouchDeviceActive()
-            ? TouchPointer.get().get_pointer(window)
-            : global.get_pointer();
         const extWin = window as ExtendedWindow;
         extWin.assignedTile = undefined;
-        const currPointerPos = { x, y };
         if (this._grabStartPosition === null)
             this._grabStartPosition = { x, y };
 
@@ -768,10 +692,6 @@ export class TilingManager {
             this._grabStartPosition = null;
         }
 
-        const isSpanMultiTilesActivated = this._activationKeyStatus(
-            modifier,
-            Settings.SPAN_MULTIPLE_TILES_ACTIVATION_KEY,
-        );
         const isTilingSystemActivated = this._activationKeyStatus(
             modifier,
             Settings.TILING_SYSTEM_ACTIVATION_KEY,
@@ -781,33 +701,10 @@ export class TilingManager {
             deactivationKey === ActivationKey.NONE
                 ? false
                 : this._activationKeyStatus(modifier, deactivationKey);
-        const allowSpanMultipleTiles =
-            Settings.SPAN_MULTIPLE_TILES && isSpanMultiTilesActivated;
         const showTilingSystem =
             Settings.TILING_SYSTEM &&
             isTilingSystemActivated &&
             !isTilingSystemDeactivated;
-        // ensure we handle window movement only when needed
-        // if the snap assistant activation key status is not changed and the mouse is on the same position as before
-        // and the tiling system activation key status is not changed, we have nothing to do
-        const changedSpanMultipleTiles =
-            Settings.SPAN_MULTIPLE_TILES &&
-            isSpanMultiTilesActivated !== this._wasSpanMultipleTilesActivated;
-        const changedShowTilingSystem =
-            Settings.TILING_SYSTEM &&
-            isTilingSystemActivated !== this._wasTilingSystemActivated;
-        if (
-            !changedSpanMultipleTiles &&
-            !changedShowTilingSystem &&
-            currPointerPos.x === this._lastCursorPos?.x &&
-            currPointerPos.y === this._lastCursorPos?.y
-        )
-            return GLib.SOURCE_CONTINUE;
-
-        this._lastCursorPos = currPointerPos;
-        this._wasTilingSystemActivated = isTilingSystemActivated;
-        this._wasSpanMultipleTilesActivated = isSpanMultiTilesActivated;
-
         // layout must not be shown if it was disabled or if it is enabled but tiling system activation key is not pressed
         // then close it and open snap assist (if enabled)
         if (!showTilingSystem) {
@@ -821,6 +718,7 @@ export class TilingManager {
                 !this._snapAssistingInfo.isSnapAssisting &&
                 this._edgeTilingManager.canActivateEdgeTiling(currPointerPos)
             ) {
+                this._edgeTilingManager.workspaceIndex = currentWs.index();
                 const { changed, rect } =
                     this._edgeTilingManager.startEdgeTiling(currPointerPos);
                 if (changed)
@@ -861,26 +759,12 @@ export class TilingManager {
             this._snapAssistingInfo.update(undefined);
         }
 
-        // if the pointer is inside the current selection and ALT key status is not changed, then there is nothing to do
-        if (
-            !changedSpanMultipleTiles &&
-            isPointInsideRect(currPointerPos, this._selectedTilesPreview.rect)
-        )
+        if (tilingLayout.isHovering(currPointerPos)) return GLib.SOURCE_CONTINUE;
+        const selectionRect = tilingLayout.hoverTileAt(currPointerPos);
+        if (!selectionRect) {
+            this._selectedTilesPreview.close(false);
             return GLib.SOURCE_CONTINUE;
-
-        let selectionRect = tilingLayout.getTileBelow(
-            currPointerPos,
-            changedSpanMultipleTiles && !allowSpanMultipleTiles,
-        );
-        if (!selectionRect) return GLib.SOURCE_CONTINUE;
-
-        selectionRect = selectionRect.copy();
-        if (allowSpanMultipleTiles && this._selectedTilesPreview.showing) {
-            selectionRect = selectionRect.union(
-                this._selectedTilesPreview.rect,
-            );
         }
-        tilingLayout.hoverTilesInRect(selectionRect, !allowSpanMultipleTiles);
 
         this.openSelectionTilePreview(selectionRect, true, true, window);
 
@@ -888,11 +772,18 @@ export class TilingManager {
     }
 
     private _onWindowGrabEnd(window: Meta.Window) {
+        if (this._movingWindowTimerId !== null) {
+            GLib.Source.remove(this._movingWindowTimerId);
+            this._movingWindowTimerId = null;
+        }
         this._isGrabbingWindow = false;
         this._removeRmbFilterIfInstalled();
         this._grabStartPosition = null;
 
-        this._signals.disconnect(window);
+        const [x, y, modifier] = TouchPointer.get().isTouchDeviceActive()
+            ? TouchPointer.get().get_pointer(window)
+            : global.get_pointer();
+        this._signals.disconnect(global.stage);
         TouchPointer.get().reset();
 
         const currentWs = window.get_workspace();
@@ -908,9 +799,10 @@ export class TilingManager {
         this._selectedTilesPreview.close(true);
         this._snapAssist.close(true);
         this._lastCursorPos = null;
+        this._lastLayout = undefined;
 
         const isTilingSystemActivated = this._activationKeyStatus(
-            global.get_pointer()[2],
+            modifier,
             Settings.TILING_SYSTEM_ACTIVATION_KEY,
         );
         if (
@@ -929,13 +821,6 @@ export class TilingManager {
         // disable snap assistance
         this._snapAssistingInfo.update(undefined);
 
-        if (
-            this._edgeTilingManager.isPerformingEdgeTiling() &&
-            this._edgeTilingManager.needMaximize() &&
-            window.can_maximize()
-        )
-            maximizeWindow(window);
-
         // disable edge-tiling
         const wasEdgeTiling = this._edgeTilingManager.isPerformingEdgeTiling();
         this._edgeTilingManager.abortEdgeTiling();
@@ -950,7 +835,7 @@ export class TilingManager {
 
         // abort if the pointer is moving on another monitor: the user moved
         // the window to another monitor not handled by this tiling manager
-        if (!this._isPointerInsideThisMonitor(window)) return;
+        if (!this._isPointerInsideThisMonitor(x, y)) return;
 
         // abort if there is an invalid selection
         if (desiredWindowRect.width <= 0 || desiredWindowRect.height <= 0)
@@ -1030,7 +915,7 @@ export class TilingManager {
 
         if (nontiledWindows.length === 0) return;
 
-        this._tilingSuggestionsLayout.destroy();
+        this._tilingSuggestionsLayout?.destroy();
         this._tilingSuggestionsLayout = new TilingLayoutWithSuggestions(
             innerGaps,
             outerGaps,
@@ -1038,12 +923,6 @@ export class TilingManager {
             scalingFactor,
         );
         this._tilingSuggestionsLayout.relayout({ layout });
-        /* this._tilingSuggestionsLayout.relayout({
-            containerRect: this._workArea,
-            innerGaps,
-            outerGaps,
-            layout,
-        });*/
         this._tilingSuggestionsLayout.open(
             tiledWindows,
             nontiledWindows,
@@ -1196,11 +1075,7 @@ export class TilingManager {
      * Checks if pointer is inside the current monitor
      * @returns true if the pointer is inside the current monitor, false otherwise
      */
-    private _isPointerInsideThisMonitor(window: Meta.Window): boolean {
-        const [x, y] = TouchPointer.get().isTouchDeviceActive()
-            ? TouchPointer.get().get_pointer(window)
-            : global.get_pointer();
-
+    private _isPointerInsideThisMonitor(x: number, y: number): boolean {
         const pointerMonitorIndex = global.display.get_monitor_index_for_rect(
             buildRectangle({
                 x,
@@ -1246,201 +1121,4 @@ export class TilingManager {
         this.openSelectionTilePreview(edgeTile, false, true, window);
     }
 
-    private _easeWindowRectFromTile(
-        tile: Tile,
-        window: Meta.Window,
-        skipAnimation: boolean = false,
-    ) {
-        const currentWs = window.get_workspace();
-        const tilingLayout = this._workspaceTilingLayout.get(currentWs);
-        if (!tilingLayout) return;
-
-        // We apply the proportions to get tile size and position relative to the work area
-        const scaledRect = TileUtils.apply_props(tile, this._workArea);
-        // ensure the rect doesn't go horizontally beyond the workarea
-        if (
-            scaledRect.x + scaledRect.width >
-            this._workArea.x + this._workArea.width
-        ) {
-            scaledRect.width -=
-                scaledRect.x +
-                scaledRect.width -
-                this._workArea.x -
-                this._workArea.width;
-        }
-        // ensure the rect doesn't go vertically beyond the workarea
-        if (
-            scaledRect.y + scaledRect.height >
-            this._workArea.y + this._workArea.height
-        ) {
-            scaledRect.height -=
-                scaledRect.y +
-                scaledRect.height -
-                this._workArea.y -
-                this._workArea.height;
-        }
-
-        const gaps = buildTileGaps(
-            scaledRect,
-            tilingLayout.innerGaps,
-            tilingLayout.outerGaps,
-            this._workArea,
-            this._enableScaling
-                ? getScalingFactorOf(tilingLayout)[1]
-                : undefined,
-        ).gaps;
-
-        const destinationRect = buildRectangle({
-            x: scaledRect.x + gaps.left,
-            y: scaledRect.y + gaps.top,
-            width: scaledRect.width - gaps.left - gaps.right,
-            height: scaledRect.height - gaps.top - gaps.bottom,
-        });
-
-        // abort if there is an invalid selection
-        if (destinationRect.width <= 0 || destinationRect.height <= 0) return;
-
-        const isMaximized =
-            window.maximizedHorizontally || window.maximizedVertically;
-        const rememberOriginalSize = !isMaximized;
-        if (isMaximized) unmaximizeWindow(window);
-
-        if (rememberOriginalSize && !(window as ExtendedWindow).assignedTile) {
-            (window as ExtendedWindow).originalSize = window
-                .get_frame_rect()
-                .copy();
-        }
-        (window as ExtendedWindow).assignedTile = TileUtils.build_tile(
-            buildRectangle({
-                x: scaledRect.x,
-                y: scaledRect.y,
-                width: scaledRect.width,
-                height: scaledRect.height,
-            }),
-            this._workArea,
-        );
-        if (skipAnimation) {
-            window.move_resize_frame(
-                false,
-                destinationRect.x,
-                destinationRect.y,
-                destinationRect.width,
-                destinationRect.height,
-            );
-        } else {
-            this._easeWindowRect(window, destinationRect);
-        }
-    }
-
-    public onTileFromWindowMenu(tile: Tile, window: Meta.Window) {
-        this._easeWindowRectFromTile(tile, window);
-    }
-
-    public onSpanAllTiles(window: Meta.Window) {
-        this._easeWindowRectFromTile(
-            new Tile({
-                x: 0,
-                y: 0,
-                width: 1,
-                height: 1,
-                groups: [],
-            }),
-            window,
-        );
-    }
-
-    private _autoTile(window: Meta.Window, windowCreated: boolean) {
-        // do not handle windows in monitors not managed by this manager
-        if (window.get_monitor() !== this._monitor.index) return;
-
-        if (
-            window === null ||
-            window.windowType !== Meta.WindowType.NORMAL ||
-            window.get_transient_for() !== null ||
-            window.is_attached_dialog() ||
-            window.minimized ||
-            window.maximizedHorizontally ||
-            window.maximizedVertically
-        )
-            return;
-
-        (window as ExtendedWindow).assignedTile = undefined;
-        const vacantTile = this._findEmptyTile(window);
-        if (!vacantTile) return;
-
-        if (windowCreated) {
-            const windowActor =
-                window.get_compositor_private() as Meta.WindowActor;
-            const id = windowActor.connect('first-frame', () => {
-                // while we restore the opacity, making the window visible
-                // again, we perform easing of movement too
-                // if the window is no longer a good candidate for
-                // autotiling, immediately restore its opacity
-                if (
-                    !window.minimized &&
-                    !window.maximizedHorizontally &&
-                    !window.maximizedVertically &&
-                    window.get_transient_for() === null &&
-                    !window.is_attached_dialog()
-                )
-                    this._easeWindowRectFromTile(vacantTile, window, true);
-
-                windowActor.disconnect(id);
-            });
-        } else {
-            this._easeWindowRectFromTile(vacantTile, window, true);
-        }
-    }
-
-    private _findEmptyTile(window: Meta.Window): Tile | undefined {
-        const tiledWindows: ExtendedWindow[] = getWindows()
-            .filter((otherWindow) => {
-                return (
-                    otherWindow &&
-                    (otherWindow as ExtendedWindow).assignedTile &&
-                    !otherWindow.minimized &&
-                    !otherWindow.maximizedVertically &&
-                    !otherWindow.maximizedHorizontally
-                );
-            })
-            .map((w) => w as ExtendedWindow);
-        const tiles = GlobalState.get().getSelectedLayoutOfMonitor(
-            window.get_monitor(),
-            global.workspaceManager.get_active_workspace_index(),
-        ).tiles;
-        const workArea = Main.layoutManager.getWorkAreaForMonitor(
-            window.get_monitor(),
-        );
-        const vacantTiles = tiles.filter((t) => {
-            const tileRect = TileUtils.apply_props(t, workArea);
-            return !tiledWindows.find((win) =>
-                tileRect.overlap(win.get_frame_rect()),
-            );
-        });
-
-        if (vacantTiles.length === 0) return undefined;
-
-        // finally find the nearest tile to the center of the screen
-        vacantTiles.sort((a, b) => a.x - b.x);
-
-        let bestTileIndex = 0;
-        let bestDistance = Math.abs(
-            0.5 -
-                (vacantTiles[bestTileIndex].x +
-                    vacantTiles[bestTileIndex].width / 2),
-        );
-        for (let index = 1; index < vacantTiles.length; index++) {
-            const distance = Math.abs(
-                0.5 - (vacantTiles[index].x + vacantTiles[index].width / 2),
-            );
-            if (bestDistance > distance) {
-                bestTileIndex = index;
-                bestDistance = distance;
-            }
-        }
-
-        if (bestTileIndex < 0 || bestTileIndex >= vacantTiles.length)
-            return undefined;
-        return vacantTiles[bestTileIndex];
-    }
 }

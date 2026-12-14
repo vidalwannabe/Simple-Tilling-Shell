@@ -7,7 +7,6 @@ import { GObject, Mtk } from '../../gi/ext';
 import Settings from '../../settings/settings';
 import { EdgeTilingMode } from '../../settings/settings';
 import { registerGObjectClass } from '../../utils/gjs';
-import { logger } from '../../utils/logger';
 import Layout from '../layout/Layout';
 import GlobalState from '../../utils/globalState';
 import Tile from '../../components/layout/Tile';
@@ -46,14 +45,12 @@ export default class EdgeTilingManager extends GObject.Object {
     private _currentLayout: Layout | null;
     private _monitorIndex: number = 0;
     private _workspaceIndex: number = 0;
-    private _debug: (...args: unknown[]) => void;
 
     // activation zones
     private _topLeft: Mtk.Rectangle;
     private _topRight: Mtk.Rectangle;
     private _bottomLeft: Mtk.Rectangle;
     private _bottomRight: Mtk.Rectangle;
-    private _topCenter: Mtk.Rectangle;
     private _leftCenter: Mtk.Rectangle;
     private _rightCenter: Mtk.Rectangle;
 
@@ -67,14 +64,12 @@ export default class EdgeTilingManager extends GObject.Object {
         this._topRight = buildRectangle();
         this._bottomLeft = buildRectangle();
         this._bottomRight = buildRectangle();
-        this._topCenter = buildRectangle();
         this._leftCenter = buildRectangle();
         this._rightCenter = buildRectangle();
         this._activeEdgeTile = null;
         this._currentLayout = null;
         this.workarea = initialWorkArea;
         this._quarterActivationPercentage = Settings.QUARTER_TILING_THRESHOLD;
-        this._debug = logger('EdgeTilingManager');
         Settings.bind(
             Settings.KEY_QUARTER_TILING_THRESHOLD,
             this,
@@ -112,7 +107,6 @@ export default class EdgeTilingManager extends GObject.Object {
 
     public set workspaceIndex(index: number) {
         this._workspaceIndex = index;
-        this._updateCurrentLayout();
     }
 
     private _updateCurrentLayout() {
@@ -151,11 +145,6 @@ export default class EdgeTilingManager extends GObject.Object {
         this._bottomRight.width = width;
         this._bottomRight.height = height;
 
-        this._topCenter.x = this._topLeft.x + this._topLeft.width;
-        this._topCenter.y = this._topRight.y;
-        this._topCenter.height = this._topRight.height;
-        this._topCenter.width = this._topRight.x - this._topCenter.x;
-
         this._leftCenter.x = this._topLeft.x;
         this._leftCenter.y = this._topLeft.y + this._topLeft.height;
         this._leftCenter.height = this._bottomLeft.y - this._leftCenter.y;
@@ -173,7 +162,9 @@ export default class EdgeTilingManager extends GObject.Object {
     }): boolean {
         return (
             pointerPos.x <= this._workArea.x + this._edgeTilingOffset ||
-            pointerPos.y <= this._workArea.y + TOP_EDGE_TILING_OFFSET ||
+            (pointerPos.y <= this._workArea.y + TOP_EDGE_TILING_OFFSET &&
+                (pointerPos.x <= this._topLeft.x + this._topLeft.width ||
+                 pointerPos.x >= this._topRight.x)) ||
             pointerPos.x >=
                 this._workArea.x +
                     this._workArea.width -
@@ -210,6 +201,7 @@ export default class EdgeTilingManager extends GObject.Object {
 
         // Get the current edge tiling mode
         const edgeSnapMode = Settings.EDGE_TILING_MODE;
+        if (edgeSnapMode !== EdgeTilingMode.DEFAULT) this._updateCurrentLayout();
 
         // Default behavior - initialize with quarter tiling
         previewRect.width = this._workArea.width * QUARTER_PERCENTAGE;
@@ -242,11 +234,7 @@ export default class EdgeTilingManager extends GObject.Object {
         // - corners snap to quarters
         // - edges snap to half screen
 
-        if (isPointInsideRect({ x, y }, this._topCenter)) {
-            previewRect.width = this._workArea.width;
-            previewRect.height = this._workArea.height;
-            this._activeEdgeTile = this._topCenter;
-        } else if (isPointInsideRect({ x, y }, this._leftCenter)) {
+        if (isPointInsideRect({ x, y }, this._leftCenter)) {
             previewRect.width = this._workArea.width * QUARTER_PERCENTAGE;
             previewRect.height = this._workArea.height;
             this._activeEdgeTile = this._leftCenter;
@@ -292,24 +280,6 @@ export default class EdgeTilingManager extends GObject.Object {
             }
         }
 
-        // Uncomment to show visual debug
-        // Clean up any existing debug widget
-        // global.windowGroup
-        //     .get_children()
-        //     .filter((c) => c.get_name() === 'debug')[0]
-        //     ?.destroy();
-
-        // // Create a new debug widget
-        // const debug = new St.Widget({
-        //     x: this._activeEdgeTile.x,
-        //     y: this._activeEdgeTile.y,
-        //     height: this._activeEdgeTile.height,
-        //     width: this._activeEdgeTile.width,
-        //     style: 'border: 2px solid red',
-        //     name: 'debug',
-        // });
-        // global.windowGroup.add_child(debug);
-
         return {
             changed: true,
             rect: previewRect,
@@ -328,11 +298,7 @@ export default class EdgeTilingManager extends GObject.Object {
         if (!this._currentLayout)
             return this._handleDefaultEdgeTiling(x, y, previewRect);
 
-        if (isPointInsideRect({ x, y }, this._topCenter)) {
-            previewRect.width = this._workArea.width;
-            previewRect.height = this._workArea.height;
-            this._activeEdgeTile = this._topCenter;
-        } else if (isPointInsideRect({ x, y }, this._leftCenter)) {
+        if (isPointInsideRect({ x, y }, this._leftCenter)) {
             // Get left column tiles
             const leftColumnTiles = this._getLeftColumnTiles();
 
@@ -464,24 +430,6 @@ export default class EdgeTilingManager extends GObject.Object {
             };
         }
 
-        // Uncomment to show visual debug
-        // // Clean up any existing debug widget
-        // global.windowGroup
-        //     .get_children()
-        //     .filter((c) => c.get_name() === 'debug')[0]
-        //     ?.destroy();
-
-        // // Create a new debug widget
-        // const debug = new St.Widget({
-        //     x: this._activeEdgeTile.x,
-        //     y: this._activeEdgeTile.y,
-        //     height: this._activeEdgeTile.height,
-        //     width: this._activeEdgeTile.width,
-        //     style: 'border: 2px solid red',
-        //     name: 'debug',
-        // });
-        // global.windowGroup.add_child(debug);
-
         return {
             changed: true,
             rect: previewRect,
@@ -500,11 +448,7 @@ export default class EdgeTilingManager extends GObject.Object {
         if (!this._currentLayout)
             return this._handleDefaultEdgeTiling(x, y, previewRect);
 
-        if (isPointInsideRect({ x, y }, this._topCenter)) {
-            previewRect.width = this._workArea.width;
-            previewRect.height = this._workArea.height;
-            this._activeEdgeTile = this._topCenter;
-        } else if (isPointInsideRect({ x, y }, this._leftCenter)) {
+        if (isPointInsideRect({ x, y }, this._leftCenter)) {
             // Find the tile exactly at cursor position on left edge
             const leftTile = this._findExactTileAtEdge('left', { x, y });
 
@@ -608,24 +552,6 @@ export default class EdgeTilingManager extends GObject.Object {
             };
         }
 
-        // Uncomment to show visual debug
-        // // Clean up any existing debug widget
-        // global.windowGroup
-        //     .get_children()
-        //     .filter((c) => c.get_name() === 'debug')[0]
-        //     ?.destroy();
-
-        // // Create a new debug widget
-        // const debug = new St.Widget({
-        //     x: this._activeEdgeTile.x,
-        //     y: this._activeEdgeTile.y,
-        //     height: this._activeEdgeTile.height,
-        //     width: this._activeEdgeTile.width,
-        //     style: 'border: 2px solid red',
-        //     name: 'debug',
-        // });
-        // global.windowGroup.add_child(debug);
-
         return {
             changed: true,
             rect: previewRect,
@@ -709,14 +635,6 @@ export default class EdgeTilingManager extends GObject.Object {
         }
 
         return null;
-    }
-
-    public needMaximize(): boolean {
-        return (
-            this._activeEdgeTile !== null &&
-            Settings.TOP_EDGE_MAXIMIZE &&
-            this._activeEdgeTile === this._topCenter
-        );
     }
 
     public abortEdgeTiling() {

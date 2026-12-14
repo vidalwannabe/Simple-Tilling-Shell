@@ -21,6 +21,7 @@
     "build:translations": "for file in $(ls translations/*.po); do mkdir -p resources/locale/$(basename $file .po)/LC_MESSAGES; msgfmt -c $file -o resources/locale/$(basename $file .po)/LC_MESSAGES/simple-tilling-shell.mo; done",
     "create:translations": "rm -f translations/simple-tilling-shell@vidalwannabe.github.io.pot && xgettext --from-code=UTF-8 --output=translations/simple-tilling-shell@vidalwannabe.github.io.pot --language=javascript --force-po $(find ./dist -name '*.js')",
     "merge:translations": "for file in translations/*.po; do msgattrib --no-fuzzy --output-file=$file $file && msgmerge --update --no-fuzzy-matching --previous -N $file translations/simple-tilling-shell@vidalwannabe.github.io.pot --backup=none; done",
+    "test": "npm run build && GSETTINGS_SCHEMA_DIR=$PWD/dist/schemas GSETTINGS_BACKEND=memory gjs -m tests/settings.js",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
     "lint:build": "eslint dist dist_legacy --fix",

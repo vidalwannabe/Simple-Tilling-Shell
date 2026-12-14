@@ -12,7 +12,6 @@ import {
     enableScalingFactorSupport,
     getScalingFactorOf,
 } from '../../utils/ui';
-import { buildBlurEffect } from '../../utils/gnomesupport';
 
 export const SNAP_ASSIST_SIGNAL = 'snap-assist';
 
@@ -25,13 +24,6 @@ class SnapAssistContent extends St.BoxLayout {
     static { registerGObjectClass(this, {
         GTypeName: 'SnapAssistContent',
         Properties: {
-            blur: GObject.ParamSpec.boolean(
-                'blur',
-                'blur',
-                'Enable or disable the blur effect',
-                GObject.ParamFlags.READWRITE,
-                false,
-            ),
             snapAssistantThreshold: GObject.ParamSpec.uint(
                 'snapAssistantThreshold',
                 'snapAssistantThreshold',
@@ -61,7 +53,6 @@ class SnapAssistContent extends St.BoxLayout {
     private _isEnlarged = false;
     private _hoveredInfo: [SnapAssistTile, SnapAssistLayout] | undefined;
     private _padding: number;
-    private _blur: boolean;
     private _snapAssistantThreshold: number;
     private _snapAssistantAnimationTime: number;
 
@@ -81,16 +72,9 @@ class SnapAssistContent extends St.BoxLayout {
         this._isEnlarged = false;
         this._showing = true;
         this._padding = 0;
-        this._blur = false;
         this._snapAssistantAnimationTime = 100;
         this._snapAssistantThreshold = 54 * getScalingFactorOf(this)[1];
 
-        Settings.bind(
-            Settings.KEY_ENABLE_BLUR_SNAP_ASSISTANT,
-            this,
-            'blur',
-            Gio.SettingsBindFlags.GET,
-        );
         Settings.bind(
             Settings.KEY_SNAP_ASSISTANT_THRESHOLD,
             this,
@@ -127,14 +111,6 @@ class SnapAssistContent extends St.BoxLayout {
         this.close();
     }
 
-    private set blur(value: boolean) {
-        if (this._blur === value) return;
-
-        this._blur = value;
-        this.get_effect('blur')?.set_enabled(value);
-        this._applyStyle();
-    }
-
     private set snapAssistantThreshold(value: number) {
         this._snapAssistantThreshold = value * getScalingFactorOf(this)[1];
     }
@@ -150,11 +126,6 @@ class SnapAssistContent extends St.BoxLayout {
     _init() {
         super._init();
 
-        const effect = buildBlurEffect(36);
-        effect.set_name('blur');
-        effect.set_enabled(this._blur);
-        this.add_effect(effect);
-
         this.add_style_class_name('popup-menu-content snap-assistant');
     }
 
@@ -169,21 +140,7 @@ class SnapAssistContent extends St.BoxLayout {
             (this.get_theme_node().get_length('padding-value') /
                 (alreadyScaled ? finalScalingFactor : 1));
 
-        // with the experimental blur disabled, leave the background to the
-        // 'popup-menu-content' theme node: external overrides such as themes
-        // or Blur My Shell then apply as they do on native popup menus
-        if (!this._blur) {
-            this.set_style(`padding: ${this._padding}px;`);
-            return;
-        }
-
-        const backgroundColor = this.get_theme_node()
-            .get_background_color()
-            .copy();
-        this.set_style(`
-            padding: ${this._padding}px;
-            background-color: rgba(${backgroundColor.red}, ${backgroundColor.green}, ${backgroundColor.blue}, 0.7) !important;
-        `);
+        this.set_style(`padding: ${this._padding}px;`);
     }
 
     public close(ease: boolean = false) {

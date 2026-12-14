@@ -85,41 +85,28 @@ export default class Settings {
 
     static KEY_LAST_VERSION_NAME_INSTALLED = 'last-version-name-installed';
     static KEY_OVERRIDDEN_SETTINGS = 'overridden-settings';
-    static KEY_WINDOW_BORDER_COLOR = 'window-border-color';
-    static KEY_WINDOW_USE_CUSTOM_BORDER_COLOR = 'window-use-custom-border-color';
     static KEY_TILING_SYSTEM = 'enable-tiling-system';
     static KEY_SNAP_ASSIST = 'enable-snap-assist';
     static KEY_SNAP_ASSIST_SYNC_LAYOUT = 'snap-assist-sync-layout';
     static KEY_SHOW_INDICATOR = 'show-indicator';
     static KEY_TILING_SYSTEM_ACTIVATION_KEY = 'tiling-system-activation-key';
     static KEY_TILING_SYSTEM_DEACTIVATION_KEY = 'tiling-system-deactivation-key';
-    static KEY_SPAN_MULTIPLE_TILES_ACTIVATION_KEY = 'span-multiple-tiles-activation-key';
-    static KEY_SPAN_MULTIPLE_TILES = 'enable-span-multiple-tiles';
     static KEY_RESTORE_WINDOW_ORIGINAL_SIZE = 'restore-window-original-size';
     static KEY_WRAPAROUND_FOCUS = 'enable-wraparound-focus';
     static KEY_ENABLE_DIRECTIONAL_FOCUS_TILED_ONLY = 'enable-directional-focus-tiled-only';
     static KEY_RESIZE_COMPLEMENTING_WINDOWS = 'resize-complementing-windows';
-    static KEY_ENABLE_BLUR_SNAP_ASSISTANT = 'enable-blur-snap-assistant';
-    static KEY_ENABLE_BLUR_SELECTED_TILEPREVIEW = 'enable-blur-selected-tilepreview';
     static KEY_ENABLE_MOVE_KEYBINDINGS = 'enable-move-keybindings';
-    static KEY_ENABLE_AUTO_TILING = 'enable-autotiling';
     static KEY_RAISE_TOGETHER = 'raise-together';
     static KEY_RAISE_TOGETHER_CURRENT_MONITOR_ONLY =
         'raise-together-current-monitor-only';
     static KEY_ACTIVE_SCREEN_EDGES = 'active-screen-edges';
-    static KEY_TOP_EDGE_MAXIMIZE = 'top-edge-maximize';
-    static KEY_OVERRIDE_WINDOW_MENU = 'override-window-menu';
-    static KEY_OVERRIDE_ALT_TAB = 'override-alt-tab';
     static KEY_SNAP_ASSISTANT_THRESHOLD = 'snap-assistant-threshold';
-    static KEY_ENABLE_WINDOW_BORDER = 'enable-window-border';
     static KEY_INNER_GAPS = 'inner-gaps';
     static KEY_OUTER_GAPS = 'outer-gaps';
     static KEY_SNAP_ASSISTANT_ANIMATION_TIME = 'snap-assistant-animation-time';
     static KEY_TILE_PREVIEW_ANIMATION_TIME = 'tile-preview-animation-time';
     static KEY_SETTING_LAYOUTS_JSON = 'layouts-json';
     static KEY_SETTING_SELECTED_LAYOUTS = 'selected-layouts';
-    static KEY_WINDOW_BORDER_WIDTH = 'window-border-width';
-    static KEY_ENABLE_SMART_WINDOW_BORDER_RADIUS = 'enable-smart-window-border-radius';
     static KEY_QUARTER_TILING_THRESHOLD = 'quarter-tiling-threshold';
     static KEY_EDGE_TILING_OFFSET = 'edge-tiling-offset';
     static KEY_ENABLE_TILING_SYSTEM_WINDOWS_SUGGESTIONS = 'enable-tiling-system-windows-suggestions';
@@ -132,11 +119,6 @@ export default class Settings {
     static SETTING_MOVE_WINDOW_LEFT = 'move-window-left';
     static SETTING_MOVE_WINDOW_UP = 'move-window-up';
     static SETTING_MOVE_WINDOW_DOWN = 'move-window-down';
-    static SETTING_SPAN_WINDOW_RIGHT = 'span-window-right';
-    static SETTING_SPAN_WINDOW_LEFT = 'span-window-left';
-    static SETTING_SPAN_WINDOW_UP = 'span-window-up';
-    static SETTING_SPAN_WINDOW_DOWN = 'span-window-down';
-    static SETTING_SPAN_WINDOW_ALL_TILES = 'span-window-all-tiles';
     static SETTING_UNTILE_WINDOW = 'untile-window';
     static SETTING_UNTILE_ALL_WINDOWS = 'untile-all-windows';
     static SETTING_MOVE_WINDOW_CENTER = 'move-window-center';
@@ -268,25 +250,6 @@ export default class Settings {
         set_unsigned_number(Settings.KEY_OUTER_GAPS, val);
     }
 
-    static get SPAN_MULTIPLE_TILES(): boolean {
-        return get_boolean(Settings.KEY_SPAN_MULTIPLE_TILES);
-    }
-
-    static set SPAN_MULTIPLE_TILES(val: boolean) {
-        set_boolean(Settings.KEY_SPAN_MULTIPLE_TILES, val);
-    }
-
-    static get SPAN_MULTIPLE_TILES_ACTIVATION_KEY(): ActivationKey {
-        return get_activationkey(
-            Settings.KEY_SPAN_MULTIPLE_TILES_ACTIVATION_KEY,
-            ActivationKey.ALT,
-        );
-    }
-
-    static set SPAN_MULTIPLE_TILES_ACTIVATION_KEY(val: ActivationKey) {
-        set_activationkey(Settings.KEY_SPAN_MULTIPLE_TILES_ACTIVATION_KEY, val);
-    }
-
     static get RESTORE_WINDOW_ORIGINAL_SIZE(): boolean {
         return get_boolean(Settings.KEY_RESTORE_WINDOW_ORIGINAL_SIZE);
     }
@@ -319,36 +282,12 @@ export default class Settings {
         set_boolean(Settings.KEY_RESIZE_COMPLEMENTING_WINDOWS, val);
     }
 
-    static get ENABLE_BLUR_SNAP_ASSISTANT(): boolean {
-        return get_boolean(Settings.KEY_ENABLE_BLUR_SNAP_ASSISTANT);
-    }
-
-    static set ENABLE_BLUR_SNAP_ASSISTANT(val: boolean) {
-        set_boolean(Settings.KEY_ENABLE_BLUR_SNAP_ASSISTANT, val);
-    }
-
-    static get ENABLE_BLUR_SELECTED_TILEPREVIEW(): boolean {
-        return get_boolean(Settings.KEY_ENABLE_BLUR_SELECTED_TILEPREVIEW);
-    }
-
-    static set ENABLE_BLUR_SELECTED_TILEPREVIEW(val: boolean) {
-        set_boolean(Settings.KEY_ENABLE_BLUR_SELECTED_TILEPREVIEW, val);
-    }
-
     static get ENABLE_MOVE_KEYBINDINGS(): boolean {
         return get_boolean(Settings.KEY_ENABLE_MOVE_KEYBINDINGS);
     }
 
     static set ENABLE_MOVE_KEYBINDINGS(val: boolean) {
         set_boolean(Settings.KEY_ENABLE_MOVE_KEYBINDINGS, val);
-    }
-
-    static get ENABLE_AUTO_TILING(): boolean {
-        return get_boolean(Settings.KEY_ENABLE_AUTO_TILING);
-    }
-
-    static set ENABLE_AUTO_TILING(val: boolean) {
-        set_boolean(Settings.KEY_ENABLE_AUTO_TILING, val);
     }
 
     static get RAISE_TOGETHER(): boolean {
@@ -375,30 +314,6 @@ export default class Settings {
         set_boolean(Settings.KEY_ACTIVE_SCREEN_EDGES, val);
     }
 
-    static get TOP_EDGE_MAXIMIZE(): boolean {
-        return get_boolean(Settings.KEY_TOP_EDGE_MAXIMIZE);
-    }
-
-    static set TOP_EDGE_MAXIMIZE(val: boolean) {
-        set_boolean(Settings.KEY_TOP_EDGE_MAXIMIZE, val);
-    }
-
-    static get OVERRIDE_WINDOW_MENU(): boolean {
-        return get_boolean(Settings.KEY_OVERRIDE_WINDOW_MENU);
-    }
-
-    static set OVERRIDE_WINDOW_MENU(val: boolean) {
-        set_boolean(Settings.KEY_OVERRIDE_WINDOW_MENU, val);
-    }
-
-    static get OVERRIDE_ALT_TAB(): boolean {
-        return get_boolean(Settings.KEY_OVERRIDE_ALT_TAB);
-    }
-
-    static set OVERRIDE_ALT_TAB(val: boolean) {
-        set_boolean(Settings.KEY_OVERRIDE_ALT_TAB, val);
-    }
-
     static get SNAP_ASSISTANT_THRESHOLD(): number {
         return get_number(Settings.KEY_SNAP_ASSISTANT_THRESHOLD);
     }
@@ -421,46 +336,6 @@ export default class Settings {
 
     static set EDGE_TILING_OFFSET(val: number) {
         set_unsigned_number(Settings.KEY_EDGE_TILING_OFFSET, val);
-    }
-
-    static get WINDOW_BORDER_COLOR(): string {
-        return get_string(Settings.KEY_WINDOW_BORDER_COLOR);
-    }
-
-    static set WINDOW_BORDER_COLOR(val: string) {
-        set_string(Settings.KEY_WINDOW_BORDER_COLOR, val);
-    }
-
-    static get WINDOW_USE_CUSTOM_BORDER_COLOR(): boolean {
-        return get_boolean(Settings.KEY_WINDOW_USE_CUSTOM_BORDER_COLOR);
-    }
-
-    static set WINDOW_USE_CUSTOM_BORDER_COLOR(val: boolean) {
-        set_boolean(Settings.KEY_WINDOW_USE_CUSTOM_BORDER_COLOR, val);
-    }
-
-    static get WINDOW_BORDER_WIDTH(): number {
-        return get_unsigned_number(Settings.KEY_WINDOW_BORDER_WIDTH);
-    }
-
-    static set WINDOW_BORDER_WIDTH(val: number) {
-        set_unsigned_number(Settings.KEY_WINDOW_BORDER_WIDTH, val);
-    }
-
-    static get ENABLE_SMART_WINDOW_BORDER_RADIUS(): boolean {
-        return get_boolean(Settings.KEY_ENABLE_SMART_WINDOW_BORDER_RADIUS);
-    }
-
-    static set ENABLE_SMART_WINDOW_BORDER_RADIUS(val: boolean) {
-        set_boolean(Settings.KEY_ENABLE_SMART_WINDOW_BORDER_RADIUS, val);
-    }
-
-    static get ENABLE_WINDOW_BORDER(): boolean {
-        return get_boolean(Settings.KEY_ENABLE_WINDOW_BORDER);
-    }
-
-    static set ENABLE_WINDOW_BORDER(val: boolean) {
-        set_boolean(Settings.KEY_ENABLE_WINDOW_BORDER, val);
     }
 
     static get SNAP_ASSISTANT_ANIMATION_TIME(): number {

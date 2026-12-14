@@ -1,4 +1,4 @@
-import { Gio, GLib } from '../gi/prefs';
+import { Gio, GLib } from '../gi/shared';
 import Settings from '../settings/settings';
 import SettingsOverride from '../settings/settingsOverride';
 
@@ -21,6 +21,7 @@ export default class SettingsExport {
     }
 
     importFromString(content: string) {
+        const filtered = this._excludeKeys(content);
         this.restoreToDefault();
 
         const proc = Gio.Subprocess.new(
@@ -28,7 +29,7 @@ export default class SettingsExport {
             Gio.SubprocessFlags.STDIN_PIPE,
         );
 
-        proc.communicate_utf8(content, null);
+        proc.communicate_utf8(filtered, null);
 
         if (!proc.get_successful()) {
             this.restoreToDefault();
@@ -70,10 +71,15 @@ export default class SettingsExport {
         if (!keyFile.load_from_data(dconfDump, length, GLib.KeyFileFlags.NONE))
             throw new Error('Failed to load from dconf dump');
 
+        const allowed = new Set(this._gioSettings.list_keys());
+        const [groups] = keyFile.get_groups();
+        for (const group of groups) {
+            if (group !== '/') keyFile.remove_group(group);
+        }
         const [key_list] = keyFile.get_keys('/');
 
         key_list.forEach((key) => {
-            if (excludedKeys.includes(key)) keyFile.remove_key('/', key);
+            if (!allowed.has(key) || excludedKeys.includes(key)) keyFile.remove_key('/', key);
         });
 
         const [data] = keyFile.to_data();

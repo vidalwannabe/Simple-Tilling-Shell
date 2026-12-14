@@ -19,7 +19,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Gtk, Adw, Gio, GLib, Gdk, GObject } from './gi/prefs';
+import { Gtk, Adw, Gio, GLib, Gdk } from './gi/prefs';
+import ShortcutSettingButton from './preferences/shortcutButton';
 import Settings from './settings/settings';
 import { EdgeTilingMode, ActivationKey } from './settings/settings';
 import { logger } from './utils/logger';
@@ -71,40 +72,49 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         });
         window.add(prefsPage);
 
-        // Appearence section
-        const appearenceGroup = new Adw.PreferencesGroup({
+        this._addAppearance(prefsPage);
+        this._addBehaviour(prefsPage);
+        this._addScreenEdges(prefsPage);
+        this._addSuggestions(prefsPage);
+        this._addLayouts(prefsPage, window);
+        this._addShortcuts(prefsPage, window);
+        this._addBackups(prefsPage, window);
+        this._addFooter(prefsPage);
+
+        window.searchEnabled = true;
+        window.connect('close-request', () => {
+            Settings.destroy();
+        });
+
+        return Promise.resolve();
+    }
+
+    private _addAppearance(prefsPage: Adw.PreferencesPage) {
+        const appearanceGroup = new Adw.PreferencesGroup({
             title: _('Appearance'),
             description: _('Configure the appearance of Simple Tilling Shell'),
         });
-        prefsPage.add(appearenceGroup);
+        prefsPage.add(appearanceGroup);
 
         const showIndicatorRow = this._buildSwitchRow(
             Settings.KEY_SHOW_INDICATOR,
             _('Show Indicator'),
             _('Whether to show the panel indicator'),
         );
-        appearenceGroup.add(showIndicatorRow);
+        appearanceGroup.add(showIndicatorRow);
         const innerGapsRow = this._buildSpinButtonRow(
             Settings.KEY_INNER_GAPS,
             _('Inner gaps'),
             _('Gaps between windows'),
         );
-        appearenceGroup.add(innerGapsRow);
+        appearanceGroup.add(innerGapsRow);
 
         const outerGapsRow = this._buildSpinButtonRow(
             Settings.KEY_OUTER_GAPS,
             _('Outer gaps'),
             _('Gaps between a window and the monitor borders'),
         );
-        appearenceGroup.add(outerGapsRow);
-
-        const blurRow = new Adw.ExpanderRow({
-            title: _('Blur (experimental feature)'),
-            subtitle: _(
-                'Apply blur effect to Snap Assistant and tile previews',
-            ),
-        });
-        appearenceGroup.add(blurRow);
+        appearanceGroup.add(outerGapsRow);
 
         const snapAssistantThresholdRow = this._buildSpinButtonRow(
             Settings.KEY_SNAP_ASSISTANT_THRESHOLD,
@@ -115,77 +125,13 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
             0,
             512,
         );
-        appearenceGroup.add(snapAssistantThresholdRow);
-
-        blurRow.add_row(
-            this._buildSwitchRow(
-                Settings.KEY_ENABLE_BLUR_SNAP_ASSISTANT,
-                _('Snap Assistant'),
-                _('Apply blur effect to Snap Assistant'),
-            ),
-        );
-        blurRow.add_row(
-            this._buildSwitchRow(
-                Settings.KEY_ENABLE_BLUR_SELECTED_TILEPREVIEW,
-                _('Selected tile preview'),
-                _('Apply blur effect to selected tile preview'),
-            ),
-        );
-
-        const windowBorderExpanderRow = new Adw.ExpanderRow({
-            title: _('Window border'),
-            subtitle: _('Show a border around focused window'),
-        });
-        appearenceGroup.add(windowBorderExpanderRow);
-        windowBorderExpanderRow.add_row(
-            this._buildSwitchRow(
-                Settings.KEY_ENABLE_WINDOW_BORDER,
-                _('Enable'),
-                _('Show a border around focused window'),
-            ),
-        );
-        windowBorderExpanderRow.add_row(
-            this._buildSwitchRow(
-                Settings.KEY_ENABLE_SMART_WINDOW_BORDER_RADIUS,
-                _('Smart border radius'),
-                _("Dynamically adapt to the window's actual border radius"),
-            ),
-        );
-        windowBorderExpanderRow.add_row(
-            this._buildSpinButtonRow(
-                Settings.KEY_WINDOW_BORDER_WIDTH,
-                _('Width'),
-                _('The size of the border'),
-                1,
-            ),
-        );
-        const colorButton = this._buildColorButton(
-            this._getRGBAFromString(Settings.WINDOW_BORDER_COLOR),
-            (val: string) => (Settings.WINDOW_BORDER_COLOR = val),
-        );
-        const windowBorderColorRow = new Adw.ActionRow({
-            title: _('Border color'),
-            subtitle: _('Choose the color of the border'),
-        });
-        windowBorderColorRow.add_suffix(colorButton);
-        colorButton.set_visible(Settings.WINDOW_USE_CUSTOM_BORDER_COLOR);
-        if (this.GNOME_VERSION_MAJOR >= 47) {
-            const customColorDropDown = this._buildCustomColorDropDown(
-                Settings.WINDOW_USE_CUSTOM_BORDER_COLOR,
-                (use_custom_color: boolean) => {
-                    colorButton.set_visible(use_custom_color);
-                    Settings.WINDOW_USE_CUSTOM_BORDER_COLOR = use_custom_color;
-                },
-            );
-            windowBorderColorRow.add_suffix(customColorDropDown);
-        }
-        windowBorderExpanderRow.add_row(windowBorderColorRow);
+        appearanceGroup.add(snapAssistantThresholdRow);
 
         const animationsRow = new Adw.ExpanderRow({
             title: _('Animations'),
             subtitle: _('Customize animations'),
         });
-        appearenceGroup.add(animationsRow);
+        appearanceGroup.add(animationsRow);
         animationsRow.add_row(
             this._buildSpinButtonRow(
                 Settings.KEY_SNAP_ASSISTANT_ANIMATION_TIME,
@@ -204,8 +150,9 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
                 2000,
             ),
         );
+    }
 
-        // Behaviour section
+    private _addBehaviour(prefsPage: Adw.PreferencesPage) {
         const behaviourGroup = new Adw.PreferencesGroup({
             title: _('Behaviour'),
             description: _('Configure the behaviour of Simple Tilling Shell'),
@@ -256,25 +203,6 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         );
         behaviourGroup.add(tilingSystemDeactivationRow);
 
-        const spanMultipleTilesRow = this._buildSwitchRow(
-            Settings.KEY_SPAN_MULTIPLE_TILES,
-            _('Span multiple tiles'),
-            _('Hold the activation key to span multiple tiles'),
-            this._buildActivationKeysDropDown(
-                Settings.SPAN_MULTIPLE_TILES_ACTIVATION_KEY,
-                (val: ActivationKey) =>
-                    (Settings.SPAN_MULTIPLE_TILES_ACTIVATION_KEY = val),
-            ),
-        );
-        behaviourGroup.add(spanMultipleTilesRow);
-
-        const autoTilingRow = this._buildSwitchRow(
-            Settings.KEY_ENABLE_AUTO_TILING,
-            _('Enable Auto Tiling'),
-            _('Automatically tile new windows to the best tile'),
-        );
-        behaviourGroup.add(autoTilingRow);
-
         const resizeComplementingRow = this._buildSwitchRow(
             Settings.KEY_RESIZE_COMPLEMENTING_WINDOWS,
             _('Enable auto-resize of the complementing tiled windows'),
@@ -292,24 +220,6 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
             ),
         );
         behaviourGroup.add(restoreToOriginalSizeRow);
-
-        const overrideWindowMenuRow = this._buildSwitchRow(
-            Settings.KEY_OVERRIDE_WINDOW_MENU,
-            _('Add snap assistant and auto-tile buttons to window menu'),
-            _(
-                'Add snap assistant and auto-tile buttons in the menu that shows up when you right click on a window title',
-            ),
-        );
-        behaviourGroup.add(overrideWindowMenuRow);
-
-        const overrideAltTabRow = this._buildSwitchRow(
-            Settings.KEY_OVERRIDE_ALT_TAB,
-            _('Add tiled windows to ALT+TAB menu'),
-            _(
-                'Add the tiled windows to the ALT+TAB menu to open all the tiled windows at once',
-            ),
-        );
-        behaviourGroup.add(overrideAltTabRow);
 
         const raiseTogetherRow = this._buildSwitchRow(
             Settings.KEY_RAISE_TOGETHER,
@@ -342,12 +252,13 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
             ),
         );
         behaviourGroup.add(syncLayoutRow);
+    }
 
-        // Screen Edges section
+    private _addScreenEdges(prefsPage: Adw.PreferencesPage) {
         const activeScreenEdgesGroup = new Adw.PreferencesGroup({
             title: _('Screen Edges'),
             description: _(
-                'Drag windows against the top, left and right screen edges to resize them',
+                'Drag windows to the sides or corners of the screen to resize them',
             ),
             headerSuffix: new Gtk.Switch({
                 vexpand: false,
@@ -359,18 +270,6 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
             activeScreenEdgesGroup.headerSuffix,
             'active',
         );
-
-        const topEdgeMaximize = this._buildSwitchRow(
-            Settings.KEY_TOP_EDGE_MAXIMIZE,
-            _('Drag against top edge to maximize window'),
-            _('Drag windows against the top edge to maximize them'),
-        );
-        Settings.bind(
-            Settings.KEY_ACTIVE_SCREEN_EDGES,
-            topEdgeMaximize,
-            'sensitive',
-        );
-        activeScreenEdgesGroup.add(topEdgeMaximize);
 
         const quarterTiling = this._buildScaleRow(
             _('Quarter tiling activation area'),
@@ -416,13 +315,13 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         activeScreenEdgesGroup.add(edgeTilingBehaviourRow);
 
         prefsPage.add(activeScreenEdgesGroup);
+    }
 
-        // Windows suggestions section
+    private _addSuggestions(prefsPage: Adw.PreferencesPage) {
         const windowsSuggestionsGroup = new Adw.PreferencesGroup({
             title: _('Windows suggestions'),
             description: _('Enable and disable windows suggestions'),
         });
-        prefsPage.add(behaviourGroup);
 
         const tilingSystemWindowSuggestionRow = this._buildSwitchRow(
             Settings.KEY_ENABLE_TILING_SYSTEM_WINDOWS_SUGGESTIONS,
@@ -452,8 +351,9 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         windowsSuggestionsGroup.add(screenEdgesWindowSuggestionRow);
 
         prefsPage.add(windowsSuggestionsGroup);
+    }
 
-        // Layouts section
+    private _addLayouts(prefsPage: Adw.PreferencesPage, window: Adw.PreferencesWindow) {
         const layoutsGroup = new Adw.PreferencesGroup({
             title: _('Layouts'),
             description: _('Configure the layouts of Simple Tilling Shell'),
@@ -603,8 +503,9 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
             'destructive-action',
         );
         layoutsGroup.add(resetBtn);
+    }
 
-        // Keybindings section
+    private _addShortcuts(prefsPage: Adw.PreferencesPage, window: Adw.PreferencesWindow) {
         const keybindingsGroup = new Adw.PreferencesGroup({
             title: _('Keybindings'),
             description: _(
@@ -657,41 +558,6 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
                 _('Move the focused window to the tile below'),
                 false,
                 true,
-            ],
-            [
-                Settings.SETTING_SPAN_WINDOW_RIGHT,
-                _('Span window to right tile'),
-                _('Span the focused window to the tile on its right'),
-                false,
-                false,
-            ],
-            [
-                Settings.SETTING_SPAN_WINDOW_LEFT,
-                _('Span window to left tile'),
-                _('Span the focused window to the tile on its left'),
-                false,
-                false,
-            ],
-            [
-                Settings.SETTING_SPAN_WINDOW_UP,
-                _('Span window above'),
-                _('Span the focused window to the tile above'),
-                false,
-                false,
-            ],
-            [
-                Settings.SETTING_SPAN_WINDOW_DOWN,
-                _('Span window down'),
-                _('Span the focused window to the tile below'),
-                false,
-                false,
-            ],
-            [
-                Settings.SETTING_SPAN_WINDOW_ALL_TILES,
-                _('Span window to all tiles'),
-                _('Span the focused window to all the tiles'),
-                false,
-                false,
             ],
             [
                 Settings.SETTING_UNTILE_WINDOW,
@@ -783,7 +649,7 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         // set if the keybinding was set or not by the user
         for (let i = 0; i < keybindings.length; i++) {
             keybindings[i][3] =
-                gioSettings.get_strv(keybindings[i][0])[0].length > 0;
+                Boolean(gioSettings.get_strv(keybindings[i][0])[0]);
         }
 
         // draw keybindings set or not optional
@@ -824,42 +690,49 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         );
         keybindingsGroup.add(openKeybindingsDialogRow);
 
-        const keybindingsDialog = new Adw.PreferencesWindow({
-            searchEnabled: true,
-            modal: true,
-            hide_on_close: true,
-            transient_for: window,
-            width_request: 480,
-            height_request: 320,
-        });
-        openKeybindingsDialogRow.connect('activated', () =>
-            keybindingsDialog.present(),
-        );
-        const keybindingsPage = new Adw.PreferencesPage({
-            name: _('View and Customize Shortcuts'),
-            title: _('View and Customize Shortcuts'),
-            iconName: 'dialog-information-symbolic',
-        });
-        keybindingsDialog.add(keybindingsPage);
-        const keybindingsDialogGroup = new Adw.PreferencesGroup();
-        keybindingsPage.add(keybindingsDialogGroup);
+        let keybindingsDialog: Adw.PreferencesWindow | undefined;
+        openKeybindingsDialogRow.connect('activated', () => {
+            if (keybindingsDialog) {
+                keybindingsDialog.present();
+                return;
+            }
+            keybindingsDialog = new Adw.PreferencesWindow({
+                searchEnabled: true,
+                modal: true,
+                hide_on_close: true,
+                destroy_with_parent: true,
+                transient_for: window,
+                width_request: 480,
+                height_request: 320,
+            });
+            const keybindingsPage = new Adw.PreferencesPage({
+                name: _('View and Customize Shortcuts'),
+                title: _('View and Customize Shortcuts'),
+                iconName: 'dialog-information-symbolic',
+            });
+            keybindingsDialog.add(keybindingsPage);
+            const keybindingsDialogGroup = new Adw.PreferencesGroup();
+            keybindingsPage.add(keybindingsDialogGroup);
 
-        // draw all the keybindings in the dialog
-        keybindings.forEach(([settingsKey, title, subtitle]) => {
-            const row = this._buildShortcutButtonRow(
-                settingsKey,
-                backwardSettingsKey.get(settingsKey),
-                gioSettings,
-                title,
-                subtitle,
-            );
+            // draw all the keybindings in the dialog
+            keybindings.forEach(([settingsKey, title, subtitle]) => {
+                const row = this._buildShortcutButtonRow(
+                    settingsKey,
+                    backwardSettingsKey.get(settingsKey),
+                    gioSettings,
+                    title,
+                    subtitle,
+                );
 
-            Settings.bind(
-                Settings.KEY_ENABLE_MOVE_KEYBINDINGS,
-                row,
-                'sensitive',
-            );
-            keybindingsDialogGroup.add(row);
+                Settings.bind(
+                    Settings.KEY_ENABLE_MOVE_KEYBINDINGS,
+                    row,
+                    'sensitive',
+                );
+                keybindingsDialogGroup.add(row);
+            });
+
+            keybindingsDialog.present();
         });
 
         const wrapAroundRow = this._buildSwitchRow(
@@ -879,8 +752,9 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
             ),
         );
         keybindingsGroup.add(directionalFocusTiledWindows);
+    }
 
-        // Import/export/reset section
+    private _addBackups(prefsPage: Adw.PreferencesPage, window: Adw.PreferencesWindow) {
         const importExportGroup = new Adw.PreferencesGroup({
             title: _('Import, export and reset'),
             description: _(
@@ -1007,8 +881,9 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
             'destructive-action',
         );
         importExportGroup.add(resetSettingsBtn);
+    }
 
-        // footer
+    private _addFooter(prefsPage: Adw.PreferencesPage) {
         const footerGroup = new Adw.PreferencesGroup();
         prefsPage.add(footerGroup);
 
@@ -1061,13 +936,6 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
                 }),
             );
         }
-
-        window.searchEnabled = true;
-        window.connect('close-request', () => {
-            Settings.destroy();
-        });
-
-        return Promise.resolve();
     }
 
     _createEdgeTilingBehaviourOption(title: string, subtitle: string, iconName: string) {
@@ -1385,50 +1253,6 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         return adwRow;
     }
 
-    _getRGBAFromString(str: string): Gdk.RGBA {
-        const rgba = new Gdk.RGBA();
-        rgba.parse(str);
-        return rgba;
-    }
-
-    _buildColorButton(
-        rgba: Gdk.RGBA,
-        onChange: (_s: string) => void,
-    ): Gtk.ColorButton {
-        const colorButton = new Gtk.ColorButton({
-            rgba,
-            use_alpha: true,
-            valign: Gtk.Align.CENTER,
-        });
-        colorButton.connect('color-set', () => {
-            onChange(colorButton.get_rgba().to_string());
-        });
-        return colorButton;
-    }
-
-    _buildCustomColorDropDown(
-        initialValue: boolean,
-        onChange: (_: boolean) => void,
-        styleClass?: string,
-    ) {
-        const options = new Gtk.StringList();
-        options.append(_('Choose custom color')); // true
-        options.append(_('Use system accent color')); // false
-        const dropdown = new Gtk.DropDown({
-            model: options,
-            selected: initialValue ? 0 : 1,
-        });
-        dropdown.connect('notify::selected-item', (dd: Gtk.DropDown) => {
-            const index = dd.get_selected();
-            const selected = index === 0; // 0 is true, which means to use custom color
-            onChange(selected);
-        });
-        if (styleClass) dropdown.add_css_class(styleClass);
-        dropdown.set_vexpand(false);
-        dropdown.set_valign(Gtk.Align.CENTER);
-        return dropdown;
-    }
-
     _buildFileChooserDialog(
         title: string,
         action: Gtk.FileChooserAction,
@@ -1461,257 +1285,3 @@ export default class TilingShellExtensionPreferences extends ExtensionPreference
         return fc;
     }
 }
-
-const ShortcutSettingButton = class extends Gtk.Button {
-    static {
-        GObject.registerClass(
-            {
-                Properties: {
-                    shortcut: GObject.ParamSpec.string(
-                        'shortcut',
-                        'shortcut',
-                        'The shortcut',
-                        GObject.ParamFlags.READWRITE,
-                        '',
-                    ),
-                },
-                Signals: {
-                    changed: { param_types: [GObject.TYPE_STRING] },
-                },
-            },
-            this,
-        );
-    }
-
-    private _editor: Adw.Window | null;
-    private _label: Gtk.ShortcutLabel;
-    private _shortcut: string;
-    private _settingsKey: string;
-    private _gioSettings: Gio.Settings;
-    private _backwardKey: string | undefined;
-
-    constructor(settingsKey: string, gioSettings: Gio.Settings, backwardKey: string | undefined = undefined) {
-        super({
-            halign: Gtk.Align.CENTER,
-            hexpand: false,
-            vexpand: false,
-            has_frame: false,
-        });
-
-        this._shortcut = '';
-        this._settingsKey = settingsKey;
-        this._gioSettings = gioSettings;
-        this._editor = null;
-        this._label = new Gtk.ShortcutLabel({
-            disabled_text: _('New accelerator…'),
-            valign: Gtk.Align.CENTER,
-            hexpand: false,
-            vexpand: false,
-        });
-        this._backwardKey = backwardKey;
-
-        // Bind signals
-        this.connect('clicked', this._onActivated.bind(this));
-        gioSettings.connect(`changed::${settingsKey}`, () => {
-            [this.shortcut] = gioSettings.get_strv(settingsKey);
-            this._label.set_accelerator(this.shortcut);
-        });
-        [this.shortcut] = gioSettings.get_strv(settingsKey);
-        this._label.set_accelerator(this.shortcut);
-        this.set_child(this._label);
-    }
-
-    private set shortcut(value: string) {
-        this._shortcut = value;
-    }
-
-    private get shortcut(): string {
-        return this._shortcut;
-    }
-
-    _onActivated(widget: Gtk.Widget) {
-        const ctl = new Gtk.EventControllerKey();
-
-        const content = new Adw.StatusPage({
-            title: _('New accelerator…'),
-            // description: this._description,
-            icon_name: 'preferences-desktop-keyboard-shortcuts-symbolic',
-            description: _('Use Backspace to clear'),
-        });
-
-        this._editor = new Adw.Window({
-            modal: true,
-            hide_on_close: true,
-            // @ts-expect-error "widget has get_root function"
-            transient_for: widget.get_root(),
-            width_request: 480,
-            height_request: 320,
-            content,
-        });
-
-        this._editor.add_controller(ctl);
-        ctl.connect('key-pressed', this._onKeyPressed.bind(this));
-        this._editor.present();
-    }
-
-    _onKeyPressed(
-        _widget: Gtk.Widget,
-        keyval: number,
-        keycode: number,
-        state: number,
-    ) {
-        let mask = state & Gtk.accelerator_get_default_mod_mask();
-        mask &= ~Gdk.ModifierType.LOCK_MASK;
-
-        if (!mask && keyval === Gdk.KEY_Escape) {
-            this._editor?.close();
-            return Gdk.EVENT_STOP;
-        }
-
-        if (keyval === Gdk.KEY_BackSpace) {
-            this._updateShortcut(''); // Clear
-            this._editor?.close();
-            return Gdk.EVENT_STOP;
-        }
-
-        if (
-            !this.isValidBinding(mask, keycode, keyval) ||
-            !this.isValidAccel(mask, keyval)
-        )
-            return Gdk.EVENT_STOP;
-
-        if (!keyval && !keycode) {
-            this._editor?.destroy();
-            return Gdk.EVENT_STOP;
-        } else {
-            const val = Gtk.accelerator_name_with_keycode(
-                null,
-                keyval,
-                keycode,
-                mask,
-            );
-            this._updateShortcut(val);
-        }
-
-        this._editor?.destroy();
-        return Gdk.EVENT_STOP;
-    }
-
-    private _updateShortcut(val: string): void {
-        this.shortcut = val;
-        this._label.set_accelerator(this.shortcut);
-        this._gioSettings.set_strv(this._settingsKey, [this.shortcut]);
-        if (this._backwardKey) {
-            // also update the backward settings key by prepending <Shift>
-            this._gioSettings.set_strv(this._backwardKey, [`<Shift>${this.shortcut}`]);
-        }
-        this.emit('changed', this.shortcut);
-    }
-
-    // Functions from https://gitlab.gnome.org/GNOME/gnome-control-center/-/blob/main/panels/keyboard/keyboard-shortcuts.c
-    keyvalIsForbidden(keyval: number) {
-        return [
-            // Navigation keys
-            Gdk.KEY_Home,
-            Gdk.KEY_Left,
-            Gdk.KEY_Up,
-            Gdk.KEY_Right,
-            Gdk.KEY_Down,
-            Gdk.KEY_Page_Up,
-            Gdk.KEY_Page_Down,
-            Gdk.KEY_End,
-            Gdk.KEY_Tab,
-
-            // Return
-            Gdk.KEY_KP_Enter,
-            Gdk.KEY_Return,
-
-            Gdk.KEY_Mode_switch,
-        ].includes(keyval);
-    }
-
-    isValidBinding(mask: number, keycode: number, keyval: number) {
-        return !(
-            mask === 0 ||
-            // @ts-expect-error "Gdk has SHIFT_MASK"
-            (mask === Gdk.SHIFT_MASK &&
-                keycode !== 0 &&
-                ((keyval >= Gdk.KEY_a && keyval <= Gdk.KEY_z) ||
-                    (keyval >= Gdk.KEY_A && keyval <= Gdk.KEY_Z) ||
-                    (keyval >= Gdk.KEY_0 && keyval <= Gdk.KEY_9) ||
-                    (keyval >= Gdk.KEY_kana_fullstop &&
-                        keyval <= Gdk.KEY_semivoicedsound) ||
-                    (keyval >= Gdk.KEY_Arabic_comma &&
-                        keyval <= Gdk.KEY_Arabic_sukun) ||
-                    (keyval >= Gdk.KEY_Serbian_dje &&
-                        keyval <= Gdk.KEY_Cyrillic_HARDSIGN) ||
-                    (keyval >= Gdk.KEY_Greek_ALPHAaccent &&
-                        keyval <= Gdk.KEY_Greek_omega) ||
-                    (keyval >= Gdk.KEY_hebrew_doublelowline &&
-                        keyval <= Gdk.KEY_hebrew_taf) ||
-                    (keyval >= Gdk.KEY_Thai_kokai &&
-                        keyval <= Gdk.KEY_Thai_lekkao) ||
-                    (keyval >= Gdk.KEY_Hangul_Kiyeog &&
-                        keyval <= Gdk.KEY_Hangul_J_YeorinHieuh) ||
-                    (keyval === Gdk.KEY_space && mask === 0) ||
-                    this.keyvalIsForbidden(keyval)))
-        );
-    }
-
-    isValidAccel(mask: number, keyval: number) {
-        return (
-            Gtk.accelerator_valid(keyval, mask) ||
-            (keyval === Gdk.KEY_Tab && mask !== 0)
-        );
-    }
-};
-
-/* class LayoutWidget extends Gtk.DrawingArea {
-    private _layout: Layout;
-
-    static {
-        GObject.registerClass(this);
-    }
-
-    constructor(
-        params: Partial<Gtk.DrawingArea.ConstructorProperties> | undefined,
-        layout: Layout
-    ) {
-        super(params);
-        this._layout = layout;
-        this.set_draw_func(this.drawFunc.bind(this));
-    }
-
-    private drawFunc(superDa: Gtk.DrawingArea, ctx: Cairo.Context) {
-        const da = superDa as LayoutWidget;
-        const maxHeight = da.get_allocated_height();
-        const maxWidth = da.get_allocated_width();
-
-        //const color = da.get_style_context().lookup_color("yellow");
-        const color = da.get_style_context().get_color();
-        //@ts-ignore
-        ctx.setSourceRGBA(color.red, color.green, color.blue, color.alpha);
-        // Because the cairo module isn't real, we have to use these to ignore `any`.
-        // We keep them to the minimum possible scope to catch real errors.
-        /* eslint-disable @typescript-eslint/no-unsafe-call */
-
-/* ctx.setLineCap(Cairo.LineCap.SQUARE);
-        //@ts-ignore
-        ctx.setAntialias(Cairo.Antialias.NONE);
-        //@ts-ignore
-        ctx.setLineWidth(1);
-
-        //da.setSourceRGBA(ctx, dividerColor);
-        const gaps = 8;
-
-        this._layout.tiles.forEach(tile => {
-            //@ts-ignore
-            ctx.rectangle(tile.x * maxWidth + gaps, tile.y * maxHeight + gaps, (tile.width * maxWidth) - (gaps*2), (tile.height * maxHeight) - (gaps*2));
-            //@ts-ignore
-            ctx.fill();
-        });
-
-        //@ts-ignore
-        ctx.setLineWidth(2);
-    }
-}*/

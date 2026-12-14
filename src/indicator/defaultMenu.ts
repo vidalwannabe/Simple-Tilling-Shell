@@ -114,34 +114,12 @@ class LayoutsRow extends St.BoxLayout {
             width?: number;
         }[],
     ) {
-        if (!showMonitorName) this._label.hide();
-        else this._label.show();
+        this._label.visible = showMonitorName;
+        if (!showMonitorName) return;
 
-        debug(`updateMonitorName: monitor=${this._monitor.index}, x=${this._monitor.x}, y=${this._monitor.y}`);
-        debug(`updateMonitorName: monitorsDetails=${JSON.stringify(monitorsDetails)}`);
-
-        // Try to match by index first, then fall back to coordinates
-        let details = monitorsDetails.find(
-            (m) => m.index === this._monitor.index,
-        );
-        if (details) {
-            debug(`updateMonitorName: matched by index ${this._monitor.index}`);
-        }
-        if (!details) {
-            details = monitorsDetails.find(
-                (m) => m.x === this._monitor.x && m.y === this._monitor.y,
-            );
-            if (details) {
-                debug(`updateMonitorName: matched by coordinates (${this._monitor.x}, ${this._monitor.y})`);
-            }
-        }
-        if (!details) {
-            debug(`updateMonitorName: no match found for monitor ${this._monitor.index}`);
-            return;
-        }
-
-        debug(`updateMonitorName: setting label to "${details.name}"`);
-        this._label.set_text(details.name);
+        const details = monitorsDetails.find(m => m.index === this._monitor.index)
+            ?? monitorsDetails.find(m => m.x === this._monitor.x && m.y === this._monitor.y);
+        if (details) this._label.set_text(details.name);
     }
 }
 
@@ -311,7 +289,6 @@ export default class DefaultMenu implements CurrentMenu {
 
                     const [, stdout, stderr] = pr.communicate_utf8_finish(res);
                     if (pr.get_successful()) {
-                        debug(stdout);
                         const parsedMonitorsDetails = JSON.parse(stdout);
                         this._layoutsRows.forEach((lr) =>
                             lr.updateMonitorName(true, parsedMonitorsDetails),

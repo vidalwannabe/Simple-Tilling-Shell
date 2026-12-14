@@ -4,46 +4,31 @@ type ObjectWithSignals = {
 };
 
 export default class SignalHandling {
-    private readonly _signalsIds: {
-        [key: string]: { id: number; obj: ObjectWithSignals };
-    };
-
-    constructor() {
-        this._signalsIds = {};
-    }
+    private readonly _connections = new Map<ObjectWithSignals, number[]>();
 
     public connect(
         obj: ObjectWithSignals,
         key: string,
         fun: (..._args: never[]) => void,
     ) {
-        const signalId = obj.connect(key, fun);
-        this._signalsIds[key] = { id: signalId, obj };
-
-        return signalId;
+        const id = obj.connect(key, fun);
+        const ids = this._connections.get(obj);
+        if (ids) ids.push(id);
+        else this._connections.set(obj, [id]);
+        return id;
     }
 
-    public disconnect(): boolean;
-    public disconnect(_obj: ObjectWithSignals): boolean;
-    public disconnect(obj?: ObjectWithSignals) {
-        if (!obj) {
-            const toDelete: string[] = [];
-            Object.keys(this._signalsIds).forEach((key) => {
-                this._signalsIds[key].obj.disconnect(this._signalsIds[key].id);
-                toDelete.push(key);
-            });
-            const result = toDelete.length > 0;
-            toDelete.forEach((key) => delete this._signalsIds[key]);
-            return result;
-        } else {
-            const keyFound = Object.keys(this._signalsIds).find(
-                (key) => this._signalsIds[key].obj === obj,
-            );
-            if (keyFound) {
-                obj.disconnect(this._signalsIds[keyFound].id);
-                delete this._signalsIds[keyFound];
-            }
-            return keyFound;
+    public disconnect(obj?: ObjectWithSignals): boolean {
+        if (obj) {
+            const ids = this._connections.get(obj);
+            if (!ids) return false;
+            this._connections.delete(obj);
+            for (const id of ids) obj.disconnect(id);
+            return true;
         }
+
+        const hadConnections = this._connections.size > 0;
+        for (const source of this._connections.keys()) this.disconnect(source);
+        return hadConnections;
     }
 }

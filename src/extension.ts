@@ -42,15 +42,9 @@ import { KeyBindingsDirection, FocusSwitchDirection } from './keybindings';
 import KeyBindings from './keybindings';
 import SettingsOverride from './settings/settingsOverride';
 import { ResizingManager } from './components/tilingsystem/resizeManager';
-import OverriddenWindowMenu from './components/window_menu/overriddenWindowMenu';
-import Tile from './components/layout/Tile';
-import { WindowBorderManager } from './components/windowBorder/windowBorderManager';
-import TilingShellWindowManager from './components/windowManager/tilingShellWindowManager';
 import ExtendedWindow from './components/tilingsystem/extendedWindow';
-import OverriddenAltTab from './components/altTab/overriddenAltTab';
 import { LayoutSwitcherPopup } from './components/layoutSwitcher/layoutSwitcher';
 import { unmaximizeWindow } from './utils/gnomesupport';
-import * as Config from 'resource:///org/gnome/shell/misc/config.js';
 import { RaiseTogetherManager } from './components/raiseTogether/raiseTogetherManager';
 
 const debug = logger('extension');
@@ -63,7 +57,6 @@ export default class TilingShellExtension extends Extension {
     private _signals: SignalHandling | null;
     private _keybindings: KeyBindings | null;
     private _resizingManager: ResizingManager | null;
-    private _windowBorderManager: WindowBorderManager | null;
     private _raiseTogetherManager: RaiseTogetherManager | null;
 
     constructor(metadata: ExtensionMetadata) {
@@ -75,7 +68,6 @@ export default class TilingShellExtension extends Extension {
         this._dbus = null;
         this._keybindings = null;
         this._resizingManager = null;
-        this._windowBorderManager = null;
         this._raiseTogetherManager = null;
     }
 
@@ -87,14 +79,6 @@ export default class TilingShellExtension extends Extension {
     }
 
     private _validateSettings() {
-        if (Settings.LAST_VERSION_NAME_INSTALLED === '17.0') {
-            debug('apply compatibility changes');
-            // if users enabled window border, they set it custom in the past, so enable the custom border
-            // keep using the custom border instead of using the accent color by default
-            Settings.WINDOW_USE_CUSTOM_BORDER_COLOR =
-                Settings.ENABLE_WINDOW_BORDER;
-        }
-
         if (Settings.LAST_VERSION_NAME_INSTALLED !== '17.3') {
             debug('apply compatibility changes for 17.3');
 
@@ -105,21 +89,12 @@ export default class TilingShellExtension extends Extension {
         }
     }
 
-    private _onInstall() {
-        const GNOME_VERSION_MAJOR = Number(
-            Config.PACKAGE_VERSION.split('.')[0],
-        );
-        // Force use of customer border color on GNOME < 47 since accent colors are not available
-        Settings.WINDOW_USE_CUSTOM_BORDER_COLOR = GNOME_VERSION_MAJOR < 47;
-    }
-
     enable(): void {
         if (this._signals) this._signals.disconnect();
         this._signals = new SignalHandling();
 
         Settings.initialize(this.getSettings());
         if (Settings.LAST_VERSION_NAME_INSTALLED === '0') {
-            this._onInstall();
 
             // Setting used for compatibility changes if necessary
             if (this.metadata['version-name']) {
@@ -129,9 +104,6 @@ export default class TilingShellExtension extends Extension {
         }
 
         this._validateSettings();
-
-        // force initialization and tracking of windows
-        TilingShellWindowManager.get();
 
         this._fractionalScalingEnabled = isFractionalScalingEnabled(
             new Gio.Settings({ schema: 'org.gnome.mutter' }),
@@ -166,12 +138,6 @@ export default class TilingShellExtension extends Extension {
         this._resizingManager = new ResizingManager();
         this._resizingManager.enable();
 
-        if (this._windowBorderManager) this._windowBorderManager.destroy();
-        this._windowBorderManager = new WindowBorderManager(
-            !this._fractionalScalingEnabled,
-        );
-        this._windowBorderManager.enable();
-
         this._raiseTogetherManager = new RaiseTogetherManager();
         this._raiseTogetherManager.enable();
 
@@ -180,9 +146,6 @@ export default class TilingShellExtension extends Extension {
         if (this._dbus) this._dbus.disable();
         this._dbus = new DBus();
         this._dbus.enable(this);
-
-        if (Settings.OVERRIDE_WINDOW_MENU) OverriddenWindowMenu.enable();
-        if (Settings.OVERRIDE_ALT_TAB) OverriddenAltTab.enable();
 
         debug('extension is enabled');
     }
@@ -203,6 +166,12 @@ export default class TilingShellExtension extends Extension {
 
     private _setupSignals() {
         if (!this._signals) return;
+
+        this._signals.connect(global.windowManager, 'size-changed', (_, actor: Meta.WindowActor) => {
+            const window = actor.metaWindow as ExtendedWindow;
+            if (window?.assignedTile && window.maximizedHorizontally && window.maximizedVertically)
+                delete window.assignedTile;
+        });
 
         this._signals.connect(global.display, 'workareas-changed', () => {
             const allMonitors = getMonitors();
@@ -238,12 +207,6 @@ export default class TilingShellExtension extends Extension {
                     this._indicator.enableScaling =
                         !this._fractionalScalingEnabled;
                 }
-                if (this._windowBorderManager)
-                    this._windowBorderManager.destroy();
-                this._windowBorderManager = new WindowBorderManager(
-                    !this._fractionalScalingEnabled,
-                );
-                this._windowBorderManager.enable();
             },
         );
 
@@ -256,28 +219,7 @@ export default class TilingShellExtension extends Extension {
                     dp: Meta.Display,
                     dir: KeyBindingsDirection,
                 ) => {
-                    this._onKeyboardMoveWin(dp, dir, false);
-                },
-            );
-            this._signals.connect(
-                this._keybindings,
-                'span-window',
-                (
-                    kb: KeyBindings,
-                    dp: Meta.Display,
-                    dir: KeyBindingsDirection,
-                ) => {
-                    this._onKeyboardMoveWin(dp, dir, true);
-                },
-            );
-            this._signals.connect(
-                this._keybindings,
-                'span-window-all-tiles',
-                (kb: KeyBindings, dp: Meta.Display) => {
-                    const window = dp.focus_window;
-                    const monitorIndex = window.get_monitor();
-                    const manager = this._tilingManagers[monitorIndex];
-                    if (manager) manager.onSpanAllTiles(window);
+                    this._onKeyboardMoveWin(dp, dir);
                 },
             );
             this._signals.connect(
@@ -297,7 +239,6 @@ export default class TilingShellExtension extends Extension {
                     this._onKeyboardMoveWin(
                         dp,
                         KeyBindingsDirection.NODIRECTION,
-                        false,
                     );
                 },
             );
@@ -389,126 +330,11 @@ export default class TilingShellExtension extends Extension {
             },
         );
 
-        // enable/disable window menu from preferences
-        this._signals.connect(
-            Settings,
-            Settings.KEY_OVERRIDE_WINDOW_MENU,
-            () => {
-                if (Settings.OVERRIDE_WINDOW_MENU)
-                    OverriddenWindowMenu.enable();
-                else OverriddenWindowMenu.disable();
-            },
-        );
-
-        // tile a window when a tile or a button is clicked from the window menu
-        this._signals.connect(
-            OverriddenWindowMenu,
-            'tile-clicked',
-            (_, tile: Tile, window: Meta.Window) => {
-                const monitorIndex = window.get_monitor();
-                const manager = this._tilingManagers[monitorIndex];
-                if (manager) manager.onTileFromWindowMenu(tile, window);
-            },
-        );
-
-        // enable/disable addition of tiled windows at the end of ALT+TAB from preferences
-        this._signals.connect(Settings, Settings.KEY_OVERRIDE_ALT_TAB, () => {
-            if (Settings.OVERRIDE_ALT_TAB) OverriddenAltTab.enable();
-            else OverriddenAltTab.disable();
-        });
-
-        /* todo move maximized to workspace
-        this._signals.connect(
-            global.window_manager,
-            'size-change',
-            this._moveMaximizedToWorkspace.bind(this),
-        );
-
-        this._signals.connect(
-            global.window_manager,
-            'size-changed',
-            this._onSizeChanged.bind(this),
-        );*/
     }
-
-    /* todo private _moveMaximizedToWorkspace(
-        wm: Shell.WM,
-        winActor: Meta.WindowActor,
-        change: Meta.SizeChange,
-    ) {
-        const window = winActor.metaWindow;
-        if (
-            window.wmClass === null ||
-            change !== Meta.SizeChange.MAXIMIZE || // handle maximize changes only
-            (window.maximizedHorizontally && window.maximizedVertically) || // handle maximized window only
-            window.is_attached_dialog() || // skip dialogs
-            window.is_on_all_workspaces() ||
-            window.windowType !== Meta.WindowType.NORMAL || // handle normal windows only
-            window.wmClass === 'gjs'
-        )
-            return;
-
-        const prevWorkspace = window.get_workspace();
-        // if it is the only window in the workspace, no new workspace is needed
-        if (
-            !prevWorkspace
-                .list_windows()
-                .find(
-                    (otherWin) =>
-                        otherWin !== window &&
-                        otherWin.windowType === Meta.WindowType.NORMAL &&
-                        !otherWin.is_always_on_all_workspaces() &&
-                        otherWin.wmClass !== null &&
-                        otherWin.wmClass !== 'gjs',
-                )
-        )
-            return;
-
-        // disable GNOME default fade out animation
-        // @ts-expect-error Main.wm has "_sizeChangeWindowDone" function
-        Main.wm._sizeChangeWindowDone(global.windowManager, winActor);
-
-        const wasActive = prevWorkspace.active;
-        // create a new workspace, do not focus it
-        const newWorkspace = global.workspace_manager.append_new_workspace(
-            false,
-            global.get_current_time(),
-        );
-        // place the workspace after the current one
-        global.workspace_manager.reorder_workspace(
-            newWorkspace,
-            prevWorkspace.index() + 1,
-        );
-        // queue focus the workspace, focusing the window too. This will trigger workspace slide-in animation
-        if (wasActive) window._queue_focus_ws = newWorkspace;
-    }
-
-    private _onSizeChanged(wm: Shell.WM, winActor: Meta.WindowActor) {
-        const window = winActor.metaWindow;
-
-        if (!window._queue_focus_ws) return;
-        const ws = window._queue_focus_ws;
-        delete window._queue_focus_ws;
-
-        console.log(`_onSizeChanged ${ws}`);
-        // move the window
-        ws.activate_with_focus(window, global.get_current_time());
-        window.change_workspace(ws);
-        // todo check the following
-        // If the selected window is on a different workspace, we don't
-        // want it to disappear, then slide in with the workspace; instead,
-        // always activate it on the active workspace ...
-        activeWs.activate_with_focus(window, global.get_current_time());
-
-        // ... then slide it over to the original workspace if necessary
-        Main.wm.actionMoveWindow(window, ws);
-
-    }*/
 
     private _onKeyboardMoveWin(
         display: Meta.Display,
         direction: KeyBindingsDirection,
-        spanFlag: boolean,
     ) {
         const focus_window = display.get_focus_window();
         if (
@@ -518,14 +344,6 @@ export default class TilingShellExtension extends Extension {
             (focus_window.get_wm_class() &&
                 focus_window.get_wm_class() === 'gjs') ||
             focus_window.is_fullscreen()
-        )
-            return;
-
-        // if the window is maximized, it cannot be spanned
-        if (
-            (focus_window.maximizedHorizontally ||
-                focus_window.maximizedVertically) &&
-            spanFlag
         )
             return;
 
@@ -542,15 +360,6 @@ export default class TilingShellExtension extends Extension {
         const monitorTilingManager =
             this._tilingManagers[focus_window.get_monitor()];
         if (!monitorTilingManager) return;
-
-        if (
-            Settings.ENABLE_AUTO_TILING &&
-            (focus_window.maximizedHorizontally ||
-                focus_window.maximizedVertically)
-        ) {
-            unmaximizeWindow(focus_window);
-            return;
-        }
 
         let displayDirection = Meta.DisplayDirection.DOWN;
         switch (direction) {
@@ -573,7 +382,6 @@ export default class TilingShellExtension extends Extension {
             focus_window,
             direction,
             false,
-            spanFlag,
             neighborMonitorIndex === -1, // clamp if there is NOT a monitor in this direction
         );
 
@@ -603,7 +411,6 @@ export default class TilingShellExtension extends Extension {
             focus_window,
             direction,
             true,
-            spanFlag,
             false,
         );
     }
@@ -795,9 +602,6 @@ export default class TilingShellExtension extends Extension {
         this._resizingManager?.destroy();
         this._resizingManager = null;
 
-        this._windowBorderManager?.destroy();
-        this._windowBorderManager = null;
-
         this._raiseTogetherManager?.destroy();
         this._raiseTogetherManager = null;
 
@@ -807,9 +611,6 @@ export default class TilingShellExtension extends Extension {
 
         this._fractionalScalingEnabled = false;
 
-        OverriddenWindowMenu.destroy();
-        OverriddenAltTab.destroy();
-
         // restore native edge tiling and all the overridden settings
         SettingsOverride.destroy();
 
@@ -818,7 +619,6 @@ export default class TilingShellExtension extends Extension {
         this._tilingManagers = [];
         GlobalState.destroy();
         Settings.destroy();
-        TilingShellWindowManager.destroy();
 
         debug('extension is disabled');
     }
